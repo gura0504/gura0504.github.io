@@ -1,27 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
   <rect width="16" height="16" fill="#0b0d11" />
   <rect x="1" y="1" width="14" height="14" fill="none" stroke="#10b981" stroke-width="1" />
-  <!-- Maru Ears (Silver Tabby + Dusty Pink Inner) -->
-  <rect x="3" y="2" width="3" height="3" fill="#aeb7c4" />
-  <rect x="4" y="3" width="1" height="2" fill="#dbb1ba" />
-  <rect x="10" y="2" width="3" height="3" fill="#aeb7c4" />
-  <rect x="11" y="3" width="1" height="2" fill="#dbb1ba" />
-  <!-- Round Silver American Shorthair Head -->
-  <rect x="2" y="5" width="12" height="7" fill="#aeb7c4" />
-  <rect x="3" y="12" width="10" height="1" fill="#d6dce5" />
-  <!-- Classic Tabby Forehead M & Cheek Stripes -->
-  <rect x="6" y="5" width="1" height="2" fill="#2b313d" />
-  <rect x="8" y="5" width="1" height="2" fill="#2b313d" />
-  <rect x="9" y="5" width="1" height="2" fill="#2b313d" />
-  <rect x="2" y="8" width="2" height="1" fill="#2b313d" />
-  <rect x="12" y="8" width="2" height="1" fill="#2b313d" />
-  <!-- White Peanut Muzzle -->
-  <rect x="5" y="10" width="6" height="2" fill="#f4f6f9" />
-  <!-- Signature Yellow-Green Eyes with Dark Eyeliner -->
-  <rect x="4" y="7" width="3" height="2" fill="#c9db71" />
-  <rect x="5" y="7" width="1" height="2" fill="#090b10" />
-  <rect x="9" y="7" width="3" height="2" fill="#c9db71" />
-  <rect x="10" y="7" width="1" height="2" fill="#090b10" />
-  <!-- Terracotta-Pink Nose -->
-  <rect x="7" y="9" width="2" height="1" fill="#cc6e5c" />
+  <!-- Option A Mini Chibi Maru Head (close-set eyes + whiskers + 3 tabby stripes) -->
+  <rect x="3" y="3" width="2" height="2" fill="#a8b1be" />
+  <rect x="4" y="4" width="1" height="1" fill="#e4b8c2" />
+  <rect x="11" y="3" width="2" height="2" fill="#a8b1be" />
+  <rect x="11" y="4" width="1" height="1" fill="#e4b8c2" />
+  <rect x="3" y="5" width="10" height="6" fill="#a8b1be" />
+  <rect x="4" y="6" width="8" height="2" fill="#d6dce5" />
+  <!-- 3 Tabby Forehead Stripes -->
+  <rect x="5" y="5" width="1" height="1" fill="#363d4a" />
+  <rect x="7" y="5" width="2" height="1" fill="#363d4a" />
+  <rect x="10" y="5" width="1" height="1" fill="#363d4a" />
+  <!-- Whiskers -->
+  <rect x="2" y="7" width="1" height="1" fill="#d6dce5" />
+  <rect x="2" y="9" width="1" height="1" fill="#d6dce5" />
+  <rect x="13" y="7" width="1" height="1" fill="#d6dce5" />
+  <rect x="13" y="9" width="1" height="1" fill="#d6dce5" />
+  <!-- Close-set Eyes + Yellow-Green Iris -->
+  <rect x="5" y="7" width="1" height="1" fill="#0c0e12" />
+  <rect x="5" y="8" width="1" height="1" fill="#c6dc64" />
+  <rect x="10" y="7" width="1" height="1" fill="#0c0e12" />
+  <rect x="10" y="8" width="1" height="1" fill="#c6dc64" />
+  <!-- White Muzzle & Terracotta Nose -->
+  <rect x="6" y="8" width="4" height="3" fill="#f6f8fb" />
+  <rect x="7" y="8" width="2" height="1" fill="#ce7262" />
+  <!-- White Chest & Paws -->
+  <rect x="5" y="11" width="6" height="2" fill="#f6f8fb" />
 </svg>

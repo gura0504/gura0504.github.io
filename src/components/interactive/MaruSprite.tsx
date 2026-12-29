@@ -4,98 +4,99 @@ export type MaruMood = 'idle' | 'happy' | 'vibing' | 'coding';
 
 interface MaruSpriteProps {
   mood: MaruMood;
+  /** Render width in px (height preserves exact 19:16 pixel aspect ratio). */
   size?: number;
 }
 
 // Color palette sampled from Maru (Silver Classic Tabby American Shorthair)
 const PALETTE: Record<string, string> = {
-  O: '#10131a', // crisp dark pixel outline
-  K: '#0a0c12', // deep pupil / crisp tabby eyeliner
-  D: '#282f3c', // charcoal classic tabby stripes & rings
-  M: '#5f6978', // mid-slate tabby shading
-  S: '#b0b9c6', // signature American Shorthair silver fur
-  L: '#dae0e8', // bright silver-white fur highlights
-  W: '#f6f8fb', // crisp white peanut muzzle, chin, chest & eye sparkle
-  P: '#dcb2bc', // soft dusty-pink inner ears
-  G: '#cbde72', // Maru's iconic round pale yellow-green (chartreuse) iris
-  g: '#9ab04e', // subtle upper iris depth under dark eyeliner
-  N: '#ce705e', // Maru's terracotta-pink tabby nose
-  B: '#ec909e', // rosy cheek blush when petted
-  E: '#10b981', // emerald retro headphones / CRT accent
+  O: '#12141a', // crisp 1px dark outline
+  K: '#0c0e12', // deep black pupil / eye
+  D: '#363d4a', // charcoal classic tabby stripe
+  M: '#707988', // mid-grey shade
+  S: '#a8b1be', // silver shorthair base fur
+  L: '#d6dce5', // bright silver highlight fur
+  W: '#f6f8fb', // crisp white muzzle / chest / paws
+  P: '#e4b8c2', // soft pastel pink inner ear
+  G: '#c6dc64', // Maru's pale yellow-green iris
+  N: '#ce7262', // Maru's terracotta-pink nose
+  B: '#f096a4', // rosy happy blush
+  E: '#10b981', // emerald headphones / CRT accent
   e: '#34d399', // bright emerald highlight
 };
 
-// Verified symmetrical 32x32 pixel map of Maru seated (axis x=13; right cols 23..30 for animated tail)
-const MARU_BASE_GRID: string[] = [
-  '................................', // 00
-  '................................', // 01
-  '................................', // 02
-  '....OO...............OO.........', // 03
-  '...OSSO.............OSSO........', // 04
-  '...OSPO.............OPSO........', // 05
-  '..OSPPDO.OOOOOOOOO.ODPPSO.......', // 06
-  '..OSPDLSSSDSDSDSDSSSLDPSO.......', // 07
-  '..OSLLSSSSDSDSDSDSSSSLLSO.......', // 08
-  '.OSLSSSSSSDLSLSLDSSSSSSLSO......', // 09
-  '.ODSSSKKKLSSSSSSSLKKKSSSDO......', // 10
-  '.OSMSKgWKgLSSLSSLgWKgKSMSO......', // 11
-  'OMDSKKGKKGLSLLLSLGKKGKKSDMO.....', // 12
-  'OSLLSSKGGLSSLLLSSLGGKSSLLSO.....', // 13
-  'ODMLSSMDMLSWNNNWSLMDMSSLMDO.....', // 14
-  'OSMSSLLLLWWWWNWWWWLLLLSSMSO.....', // 15
-  '.OSLLSSLLWWWDWDWWWLLSSLLSO......', // 16
-  '.OMDSSSSSWLWWWWWLWSSSSSDMO......', // 17
-  '..OSSSSSSLLWWWWWLLSSSSSSO.......', // 18
-  '...OOMSSSDDWWWWWDDSSSMOO........', // 19
-  '...OSLLSSWWWWWWWWWSSLLSO........', // 20
-  '..OSDDSSLWWWWWWWWWLSSDDSO.......', // 21
-  '..OSSLSDSSWWWWWWWSSDSLSSO.......', // 22
-  '..OSMDSDSSLWWWWWLSSDSDMSO.......', // 23
-  '..OSSLSDSSSLWWWLSSSDSLSSO.......', // 24
-  '..OSSDSSDDSSSSSSSDDSSDSSO.......', // 25
-  '...OSLSSLLSSSSSSSLLSSLSO........', // 26
-  '...OSDDSSDDSSSSSDDSSDDSO........', // 27
-  '...OSLLSSLLSSSSSLLSSLLSO........', // 28
-  '...OWWWSSWWSSSSSWWSSWWWO........', // 29
-  '....OOOO..OOOOOOO..OOOO.........', // 30
-  '................................', // 31
+// Approved Option A — Seated Mini Chibi Maru (19x16, body + head without animated tail tip)
+const MARU_BODY_GRID: string[] = [
+  '...................', // 00
+  '...................', // 01
+  '...OO.....OO.......', // 02  ears
+  '...OPOOOOOPO.......', // 03  pastel pink inner ears
+  '...OSDSDSDSO.......', // 04  3 neat forehead tabby bars
+  '..OOSLLLLLSOO......', // 05  top whiskers + smooth silver brow
+  '...OSKLLLKSO.......', // 06  close-set eyes (1px gap from center nose)
+  '..OOSGWNWGSOO......', // 07  yellow-green iris + white cheeks + terracotta nose
+  '....OSWWWSO........', // 08  chibi neck tuck
+  '...OSDWWWDSO.......', // 09  shoulder tabby + white chest bib
+  '..OSLLWWWLLSO......', // 10  plump seated silhouette
+  '..ODSLWWWLDSO......', // 11  classic flank stripes
+  '..OSLLSSSLSSO......', // 12
+  '..OOWWSSSWWOO......', // 13  cute white front paws
+  '...OOOOOOOOOOOOO...', // 14  crisp flat seated base
+  '...................', // 15
 ];
 
-// Ringed silver-and-charcoal classic tabby tail (animated separately)
+// Curled ringed tabby tail (separated for gentle stepped tail wag)
 const MARU_TAIL_GRID: string[] = [
-  '................................', // 00
-  '................................', // 01
-  '................................', // 02
-  '................................', // 03
-  '................................', // 04
-  '................................', // 05
-  '................................', // 06
-  '................................', // 07
-  '................................', // 08
-  '................................', // 09
-  '................................', // 10
-  '................................', // 11
-  '................................', // 12
-  '................................', // 13
-  '..........................OOO...', // 14
-  '.........................ODDSO..', // 15
-  '.........................OSLSO..', // 16
-  '.........................ODDSO..', // 17
-  '........................OSLSO...', // 18
-  '........................ODDSO...', // 19
-  '........................OSLSO...', // 20
-  '.......................ODDSO....', // 21
-  '.......................OSLSO....', // 22
-  '......................ODDSO.....', // 23
-  '......................OSLSO.....', // 24
-  '.....................ODDSO......', // 25
-  '....................OSSO........', // 26
-  '................................', // 27
-  '................................', // 28
-  '................................', // 29
-  '................................', // 30
-  '................................', // 31
+  '...................', // 00
+  '...................', // 01
+  '...................', // 02
+  '...................', // 03
+  '...................', // 04
+  '...................', // 05
+  '...................', // 06
+  '...................', // 07
+  '...................', // 08
+  '................OO.', // 09
+  '...............ODSO', // 10
+  '...............OSLO', // 11
+  '..............ODSO.', // 12
+  '.............OSLO..', // 13
+  '...................', // 14
+  '...................', // 15
 ];
+
+const MOOD_OVERRIDES: Record<Exclude<MaruMood, 'idle'>, Record<string, string>> = {
+  happy: {
+    '5,6': 'K',
+    '9,6': 'K',
+    '5,7': 'W',
+    '9,7': 'W',
+    '4,7': 'B',
+    '10,7': 'B',
+  },
+  coding: {
+    '4,6': 'O',
+    '5,6': 'e',
+    '6,6': 'O',
+    '7,6': 'O',
+    '8,6': 'O',
+    '9,6': 'e',
+    '10,6': 'O',
+  },
+  vibing: {
+    '5,1': 'E',
+    '6,1': 'E',
+    '7,1': 'E',
+    '8,1': 'E',
+    '9,1': 'E',
+    '4,2': 'E',
+    '10,2': 'E',
+    '2,4': 'E',
+    '2,5': 'e',
+    '12,4': 'E',
+    '12,5': 'e',
+  },
+};
 
 interface PixelRun {
   x: number;
@@ -104,38 +105,45 @@ interface PixelRun {
   fill: string;
 }
 
-function compileRuns(grid: string[]): PixelRun[] {
+function compileRuns(grid: string[], overrides?: Record<string, string>): PixelRun[] {
   const runs: PixelRun[] = [];
-  for (let y = 0; y < grid.length; y++) {
-    const row = grid[y];
+  const h = grid.length;
+  const w = grid[0].length;
+  for (let y = 0; y < h; y++) {
     let x = 0;
-    while (x < row.length) {
-      const ch = row[x];
+    while (x < w) {
+      const ch = (overrides && overrides[`${x},${y}`]) || grid[y][x];
       const fill = PALETTE[ch];
       if (!fill) {
         x++;
         continue;
       }
-      let w = 1;
-      while (x + w < row.length && row[x + w] === ch) {
-        w++;
+      let run = 1;
+      while (x + run < w) {
+        const nextCh = (overrides && overrides[`${x + run},${y}`]) || grid[y][x + run];
+        if (nextCh !== ch) break;
+        run++;
       }
-      runs.push({ x, y, w, fill });
-      x += w;
+      runs.push({ x, y, w: run, fill });
+      x += run;
     }
   }
   return runs;
 }
 
 export const MaruSprite: React.FC<MaruSpriteProps> = ({ mood, size = 76 }) => {
-  const baseRuns = useMemo(() => compileRuns(MARU_BASE_GRID), []);
+  const bodyRuns = useMemo(
+    () => compileRuns(MARU_BODY_GRID, mood === 'idle' ? undefined : MOOD_OVERRIDES[mood]),
+    [mood]
+  );
   const tailRuns = useMemo(() => compileRuns(MARU_TAIL_GRID), []);
+  const height = Math.round((size * 16) / 19);
 
   return (
     <svg
       width={size}
-      height={size}
-      viewBox="0 0 32 32"
+      height={height}
+      viewBox="0 0 19 16"
       shapeRendering="crispEdges"
       className={`maru-svg maru-svg--${mood}`}
       aria-hidden="true"
@@ -147,95 +155,28 @@ export const MaruSprite: React.FC<MaruSpriteProps> = ({ mood, size = 76 }) => {
         ))}
       </g>
 
-      {/* Seated Maru Body & Head */}
+      {/* Seated Mini Chibi Maru */}
       <g className="maru-body">
-        {baseRuns.map((r, i) => (
+        {bodyRuns.map((r, i) => (
           <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />
         ))}
 
-        {/* Natural periodic blink eyelids in idle mode */}
+        {/* Natural periodic blink in idle mode */}
         {mood === 'idle' && (
           <g className="maru-blink-lids">
-            <rect x="5" y="10" width="5" height="4" fill="#b0b9c6" />
-            <rect x="5" y="12" width="5" height="1" fill="#0a0c12" />
-            <rect x="17" y="10" width="5" height="4" fill="#b0b9c6" />
-            <rect x="17" y="12" width="5" height="1" fill="#0a0c12" />
+            <rect x="5" y="6" width="1" height="1" fill="#a8b1be" />
+            <rect x="5" y="7" width="1" height="1" fill="#0c0e12" />
+            <rect x="9" y="6" width="1" height="1" fill="#a8b1be" />
+            <rect x="9" y="7" width="1" height="1" fill="#0c0e12" />
           </g>
         )}
 
-        {/* Happy purring ^ ^ eyes & rosy cheeks when petted */}
-        {mood === 'happy' && (
-          <g>
-            {/* Left eye mask + arch */}
-            <rect x="5" y="10" width="5" height="3" fill="#b0b9c6" />
-            <rect x="5" y="13" width="5" height="2" fill="#dae0e8" />
-            <rect x="5" y="13" width="1" height="1" fill="#0a0c12" />
-            <rect x="6" y="12" width="1" height="1" fill="#0a0c12" />
-            <rect x="7" y="11" width="1" height="1" fill="#0a0c12" />
-            <rect x="8" y="12" width="1" height="1" fill="#0a0c12" />
-            <rect x="9" y="13" width="1" height="1" fill="#0a0c12" />
-
-            {/* Right eye mask + arch */}
-            <rect x="17" y="10" width="5" height="3" fill="#b0b9c6" />
-            <rect x="17" y="13" width="5" height="2" fill="#dae0e8" />
-            <rect x="17" y="13" width="1" height="1" fill="#0a0c12" />
-            <rect x="18" y="12" width="1" height="1" fill="#0a0c12" />
-            <rect x="19" y="11" width="1" height="1" fill="#0a0c12" />
-            <rect x="20" y="12" width="1" height="1" fill="#0a0c12" />
-            <rect x="21" y="13" width="1" height="1" fill="#0a0c12" />
-
-            {/* Rosy blush */}
-            <rect x="3" y="15" width="2" height="1" fill="#ec909e" />
-            <rect x="22" y="15" width="2" height="1" fill="#ec909e" />
-          </g>
-        )}
-
-        {/* Pixel Coder Glasses with emerald CRT reflection when Terminal is open */}
-        {mood === 'coding' && (
-          <g>
-            {/* Left lens frame */}
-            <rect x="4" y="10" width="7" height="1" fill="#10131a" />
-            <rect x="4" y="14" width="7" height="1" fill="#10131a" />
-            <rect x="4" y="11" width="1" height="3" fill="#10131a" />
-            <rect x="10" y="11" width="1" height="3" fill="#10131a" />
-            {/* Bridge */}
-            <rect x="11" y="11" width="5" height="1" fill="#10131a" />
-            {/* Right lens frame */}
-            <rect x="16" y="10" width="7" height="1" fill="#10131a" />
-            <rect x="16" y="14" width="7" height="1" fill="#10131a" />
-            <rect x="16" y="11" width="1" height="3" fill="#10131a" />
-            <rect x="22" y="11" width="1" height="3" fill="#10131a" />
-            {/* Emerald CRT glint */}
-            <rect x="6" y="11" width="1" height="1" fill="#34d399" />
-            <rect x="7" y="11" width="1" height="1" fill="#f6f8fb" />
-            <rect x="18" y="11" width="1" height="1" fill="#34d399" />
-            <rect x="19" y="11" width="1" height="1" fill="#f6f8fb" />
-          </g>
-        )}
-
-        {/* Retro Emerald Lo-Fi Headphones + Floating Pixel Note when Synth is playing */}
+        {/* Floating Pixel Eighth Note when synth is playing */}
         {mood === 'vibing' && (
-          <g>
-            {/* Headband */}
-            <rect x="6" y="1" width="15" height="1" fill="#10131a" />
-            <rect x="6" y="2" width="15" height="1" fill="#10b981" />
-            <rect x="5" y="2" width="1" height="1" fill="#10131a" />
-            <rect x="5" y="3" width="1" height="1" fill="#34d399" />
-            <rect x="21" y="2" width="1" height="1" fill="#10131a" />
-            <rect x="21" y="3" width="1" height="1" fill="#34d399" />
-            {/* Left & Right Ear Cups */}
-            <rect x="0" y="8" width="3" height="6" fill="#10131a" />
-            <rect x="1" y="9" width="1" height="4" fill="#10b981" />
-            <rect x="1" y="10" width="1" height="1" fill="#34d399" />
-            <rect x="24" y="8" width="3" height="6" fill="#10131a" />
-            <rect x="25" y="9" width="1" height="4" fill="#10b981" />
-            <rect x="25" y="10" width="1" height="1" fill="#34d399" />
-            {/* Floating Pixel Eighth Note */}
-            <g className="maru-note">
-              <rect x="27" y="2" width="3" height="1" fill="#34d399" />
-              <rect x="27" y="3" width="1" height="3" fill="#34d399" />
-              <rect x="26" y="5" width="2" height="2" fill="#34d399" />
-            </g>
+          <g className="maru-note">
+            <rect x="15" y="2" width="2" height="1" fill="#34d399" />
+            <rect x="15" y="3" width="1" height="1" fill="#34d399" />
+            <rect x="14" y="4" width="2" height="1" fill="#34d399" />
           </g>
         )}
       </g>
