@@ -104,6 +104,10 @@ class MidnightSynthEngine {
     return this.ctx;
   }
 
+  public getAudioContext(): AudioContext | null {
+    return this.ensureContext();
+  }
+
   public isPlaying() {
     return this.playing;
   }
@@ -305,14 +309,36 @@ class MidnightSynthEngine {
     this.playVoice(freq * 2, 'sine', now, 0.22, 0.06, 3200);
   }
 
-  public playSfx(kind: 'chirp' | 'click' | 'window') {
+  public playSfx(kind: 'chirp' | 'click' | 'window' | 'charge' | 'fish' | 'golden' | 'spring' | 'hurt' | 'clear', pitchScale = 1) {
     if (!this.sfxEnabled) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
     if (kind === 'chirp') {
-      this.playVoice(660, 'triangle', now, 0.09, 0.16, 2400);
-      this.playVoice(880, 'triangle', now + 0.07, 0.12, 0.14, 2600);
+      this.playVoice(660 * pitchScale, 'triangle', now, 0.09, 0.16, 2400);
+      this.playVoice(880 * pitchScale, 'triangle', now + 0.07, 0.12, 0.14, 2600);
+    } else if (kind === 'charge') {
+      this.playVoice(720 * pitchScale, 'square', now, 0.06, 0.07, 2400);
+      this.playVoice(1080 * pitchScale, 'triangle', now + 0.04, 0.09, 0.1, 2800);
+    } else if (kind === 'spring') {
+      this.playVoice(340, 'triangle', now, 0.08, 0.15, 2200);
+      this.playVoice(620, 'triangle', now + 0.05, 0.11, 0.14, 2600);
+      this.playVoice(920, 'sine', now + 0.09, 0.12, 0.1, 3000);
+    } else if (kind === 'fish') {
+      this.playVoice(880, 'sine', now, 0.08, 0.15, 3200);
+      this.playVoice(1318.5, 'triangle', now + 0.055, 0.13, 0.15, 3400);
+    } else if (kind === 'golden') {
+      this.playVoice(880, 'triangle', now, 0.08, 0.15, 3400);
+      this.playVoice(1174.66, 'triangle', now + 0.06, 0.09, 0.15, 3400);
+      this.playVoice(1567.98, 'sine', now + 0.12, 0.16, 0.16, 3600);
+    } else if (kind === 'hurt') {
+      this.playVoice(240, 'sawtooth', now, 0.12, 0.11, 900);
+      this.playVoice(140, 'sawtooth', now + 0.08, 0.14, 0.1, 700);
+    } else if (kind === 'clear') {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      notes.forEach((freq, idx) => {
+        this.playVoice(freq, 'triangle', now + idx * 0.095, 0.28, 0.15, 3400);
+      });
     } else if (kind === 'window') {
       this.playVoice(440, 'square', now, 0.06, 0.06, 1800);
       this.playVoice(587.33, 'square', now + 0.05, 0.08, 0.06, 2000);

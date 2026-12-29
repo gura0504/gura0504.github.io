@@ -21,6 +21,24 @@ export interface ProjectSummary {
   badgeLabel: string;
 }
 
+export type MaruShaftTriggerSource = 'pet-combo' | 'cartridge' | 'terminal';
+
+export type MaruShaftPhase = 'idle' | 'intro' | 'playing' | 'gameover' | 'clear';
+
+export interface MaruShaftStats {
+  unlocked: boolean;
+  bestFloor: number;
+  bestFish: number;
+  cleared: boolean;
+}
+
+export interface HeroWindowTarget {
+  slug: string;
+  left: number;
+  top: number;
+  width: number;
+}
+
 export const OS_EVENTS = {
   OPEN_TERMINAL: 'kelvin-os:open-terminal',
   TOGGLE_TERMINAL: 'kelvin-os:toggle-terminal',
@@ -30,11 +48,53 @@ export const OS_EVENTS = {
   THEME_CHANGE: 'kelvin-os:theme-change',
   CRT_CHANGE: 'kelvin-os:crt-change',
   RUN_COMMAND: 'kelvin-os:run-command',
+  MARU_SHAFT_LAUNCH: 'kelvin-os:maru-shaft-launch',
+  MARU_SHAFT_ARRANGE_WINDOWS: 'kelvin-os:maru-shaft-arrange-windows',
+  MARU_SHAFT_RESTORE_WINDOWS: 'kelvin-os:maru-shaft-restore-windows',
+  MARU_SHAFT_PHASE: 'kelvin-os:maru-shaft-phase',
+  MARU_SHAFT_STATS: 'kelvin-os:maru-shaft-stats',
 } as const;
 
-export function emitOsEvent<T = unknown>(name: string, detail?: T) {
+export interface OsEventPayloads {
+  [OS_EVENTS.OPEN_TERMINAL]: undefined;
+  [OS_EVENTS.TOGGLE_TERMINAL]: undefined;
+  [OS_EVENTS.TOGGLE_SYNTH]: undefined;
+  [OS_EVENTS.OPEN_SYNTH]: undefined;
+  [OS_EVENTS.SYNTH_STATE]: { playing: boolean; trackIndex?: number };
+  [OS_EVENTS.THEME_CHANGE]: { theme: ThemeMode };
+  [OS_EVENTS.CRT_CHANGE]: { crt: boolean };
+  [OS_EVENTS.RUN_COMMAND]: { command: string };
+  [OS_EVENTS.MARU_SHAFT_LAUNCH]: { source: MaruShaftTriggerSource };
+  [OS_EVENTS.MARU_SHAFT_ARRANGE_WINDOWS]: {
+    targets: HeroWindowTarget[];
+    hiddenAfterHandoff?: boolean;
+  };
+  [OS_EVENTS.MARU_SHAFT_RESTORE_WINDOWS]: undefined;
+  [OS_EVENTS.MARU_SHAFT_PHASE]: { phase: MaruShaftPhase; floor?: number; fish?: number };
+  [OS_EVENTS.MARU_SHAFT_STATS]: MaruShaftStats;
+}
+
+export type OsEventName = keyof OsEventPayloads;
+
+export function emitOsEvent<K extends OsEventName>(
+  name: K,
+  ...args: OsEventPayloads[K] extends undefined ? [] : [detail: OsEventPayloads[K]]
+): void {
   if (typeof window === 'undefined') return;
+  const detail = args[0];
   window.dispatchEvent(new CustomEvent(name, { detail }));
+}
+
+export function onOsEvent<K extends OsEventName>(
+  name: K,
+  handler: (detail: OsEventPayloads[K]) => void
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const listener = (e: Event) => {
+    handler((e as CustomEvent<OsEventPayloads[K]>).detail);
+  };
+  window.addEventListener(name, listener);
+  return () => window.removeEventListener(name, listener);
 }
 
 export function getTheme(): ThemeMode {

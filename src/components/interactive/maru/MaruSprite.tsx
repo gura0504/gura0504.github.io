@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-export type MaruMood = 'idle' | 'happy' | 'vibing' | 'coding';
+export type MaruMood = 'idle' | 'happy' | 'vibing' | 'coding' | 'curious' | 'overcharge' | 'leap';
 
 interface MaruSpriteProps {
   mood: MaruMood;
@@ -23,6 +23,8 @@ const PALETTE: Record<string, string> = {
   B: '#f096a4', // rosy happy blush
   E: '#10b981', // emerald headphones / CRT accent
   e: '#34d399', // bright emerald highlight
+  R: '#f43f5e', // coral exclamation mark
+  Y: '#f59e0b', // amber overcharge spark
 };
 
 // Approved Option A — Seated Mini Chibi Maru (19x16, body + head without animated tail tip)
@@ -65,7 +67,65 @@ const MARU_TAIL_GRID: string[] = [
   '...................', // 15
 ];
 
-const MOOD_OVERRIDES: Record<Exclude<MaruMood, 'idle'>, Record<string, string>> = {
+// Extended combo / wake-up grids matching approved Option A 19x16 proportions
+const FULL_POSE_GRIDS: Partial<Record<MaruMood, string[]>> = {
+  curious: [
+    '...............ee..',
+    '...OO.....OO..e..e.',
+    '...OPOOOOOPO....e..',
+    '...OSDSDSDSO...e...',
+    '..OOSLLLLLSOO......',
+    '...OSKLLLKSO...e...',
+    '..OOSGWNWGSOO......',
+    '....OSWWWSO........',
+    '...OSDWWWDSO.......',
+    '..OSLLWWWLLSO......',
+    '..ODSLWWWLDSO......',
+    '..OSLLSSSLSSO......',
+    '..OSLLSSSLSSO......',
+    '..OOWWSSSWWOO......',
+    '...OOOOOOOOOOOOO...',
+    '...................',
+  ],
+  overcharge: [
+    '..e...........e....',
+    '...OO..Y..OO...e...',
+    '...OPOOOOOPO.......',
+    '..eOSDSDSDSO.Y.....',
+    '..OOSLLLLLSOO......',
+    '...OSeLLLeSO...e...',
+    '..OOSGWNWGSOO......',
+    '....OSWWWSO........',
+    '..eOSDWWWDSO.......',
+    '..OSLLWWWLLSO......',
+    '..ODSLWWWLDSO......',
+    '..OSLLSSSLSSO......',
+    '..OOWWSSSWWOO......',
+    '...OOOOOOOOOOOOO...',
+    '....e.........e....',
+    '...................',
+  ],
+  leap: [
+    '...............RR..',
+    '...OO.....OO...RR..',
+    '...OPOOOOOPO...RR..',
+    '...OSDSDSDSO.......',
+    '..OOSLLLLLSOO..RR..',
+    '...OSKLLLKSO.......',
+    '..OOSGWNWGSOO......',
+    '....OSWWWSO........',
+    '...OSDWWWDSO.......',
+    '..OSLLWWWLLSO......',
+    '..ODSLWWWLDSO..OO..',
+    '..OOWWSSSWWOO.ODSO.',
+    '...OO.OOO.OO..OSLO.',
+    '..............ODSO.',
+    '..............OSLO.',
+    '...............OO..',
+  ],
+};
+
+const MOOD_OVERRIDES: Partial<Record<MaruMood, Record<string, string>>> = {
   happy: {
     '5,6': 'K',
     '9,6': 'K',
@@ -132,10 +192,13 @@ function compileRuns(grid: string[], overrides?: Record<string, string>): PixelR
 }
 
 export const MaruSprite: React.FC<MaruSpriteProps> = ({ mood, size = 76 }) => {
-  const bodyRuns = useMemo(
-    () => compileRuns(MARU_BODY_GRID, mood === 'idle' ? undefined : MOOD_OVERRIDES[mood]),
-    [mood]
-  );
+  const hasIntegratedTail = mood === 'leap';
+  const bodyRuns = useMemo(() => {
+    const customGrid = FULL_POSE_GRIDS[mood];
+    if (customGrid) return compileRuns(customGrid);
+    return compileRuns(MARU_BODY_GRID, MOOD_OVERRIDES[mood]);
+  }, [mood]);
+
   const tailRuns = useMemo(() => compileRuns(MARU_TAIL_GRID), []);
   const height = Math.round((size * 16) / 19);
 
@@ -149,13 +212,15 @@ export const MaruSprite: React.FC<MaruSpriteProps> = ({ mood, size = 76 }) => {
       aria-hidden="true"
     >
       {/* Animated Classic Tabby Ringed Tail */}
-      <g className="maru-tail">
-        {tailRuns.map((r, i) => (
-          <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />
-        ))}
-      </g>
+      {!hasIntegratedTail && (
+        <g className="maru-tail">
+          {tailRuns.map((r, i) => (
+            <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />
+          ))}
+        </g>
+      )}
 
-      {/* Seated Mini Chibi Maru */}
+      {/* Seated / Active Mini Chibi Maru */}
       <g className="maru-body">
         {bodyRuns.map((r, i) => (
           <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.fill} />

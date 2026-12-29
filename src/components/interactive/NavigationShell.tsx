@@ -4,6 +4,7 @@ import {
   emitOsEvent,
   getCrt,
   getTheme,
+  onOsEvent,
   toggleCrt,
   toggleTheme,
   type ThemeMode,
@@ -35,6 +36,7 @@ export const NavigationShell: React.FC = () => {
   const [theme, setThemeState] = useState<ThemeMode>('midnight');
   const [crt, setCrtState] = useState(false);
 
+  // Mount-once observers & OS bus listeners (no unnecessary teardown on drawer toggle)
   useEffect(() => {
     setThemeState(getTheme());
     setCrtState(getCrt());
@@ -45,17 +47,8 @@ export const NavigationShell: React.FC = () => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    const onTheme = (e: Event) => {
-      const detail = (e as CustomEvent<{ theme: ThemeMode }>).detail;
-      if (detail?.theme) setThemeState(detail.theme);
-    };
-    const onCrt = (e: Event) => {
-      const detail = (e as CustomEvent<{ crt: boolean }>).detail;
-      if (typeof detail?.crt === 'boolean') setCrtState(detail.crt);
-    };
-
-    window.addEventListener(OS_EVENTS.THEME_CHANGE, onTheme);
-    window.addEventListener(OS_EVENTS.CRT_CHANGE, onCrt);
+    const offTheme = onOsEvent(OS_EVENTS.THEME_CHANGE, ({ theme: next }) => setThemeState(next));
+    const offCrt = onOsEvent(OS_EVENTS.CRT_CHANGE, ({ crt: next }) => setCrtState(next));
 
     const sections = Object.keys(SECTION_LABELS)
       .map((id) => document.getElementById(id))
@@ -75,26 +68,28 @@ export const NavigationShell: React.FC = () => {
 
     sections.forEach((el) => observer.observe(el));
 
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      offTheme();
+      offCrt();
+      observer.disconnect();
+    };
+  }, []);
+
+  // Dedicated Escape & body-scroll effect for drawer
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && drawerOpen) {
-        setDrawerOpen(false);
-      }
+      if (e.key === 'Escape') setDrawerOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener(OS_EVENTS.THEME_CHANGE, onTheme);
-      window.removeEventListener(OS_EVENTS.CRT_CHANGE, onCrt);
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
-      observer.disconnect();
-    };
-  }, [drawerOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = drawerOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
     };
   }, [drawerOpen]);
 
@@ -180,9 +175,7 @@ export const NavigationShell: React.FC = () => {
       >
         <div className="nav-drawer-top">
           <div className="nav-drawer-head">
-            <span style={{ fontFamily: 'var(--font-pixel-cap)', fontSize: '0.88rem', letterSpacing: '0.08em' }}>
-              KELVIN.OS // MENU
-            </span>
+            <span className="drawer-brand-title">KELVIN.OS // MENU</span>
             <button
               type="button"
               className="drawer-close-btn"
@@ -205,7 +198,7 @@ export const NavigationShell: React.FC = () => {
                     {item.icon}
                     <span>{item.label}</span>
                   </span>
-                  <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>→</span>
+                  <span className="drawer-link-arrow">→</span>
                 </a>
               </li>
             ))}
@@ -258,7 +251,7 @@ export const NavigationShell: React.FC = () => {
             href="https://github.com/gura0504"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#34d399', textDecoration: 'underline' }}
+            className="drawer-github-link"
           >
             github.com/gura0504 ↗
           </a>
