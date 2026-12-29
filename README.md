@@ -7,9 +7,9 @@ Interactive **Midnight Pixel OS × Japanese Indie Zine** portfolio and project l
 - **Project Hub Entry Point**: Root landing page linking directly to live sub-projects (`japan-bridge-coach`, `daily-news-bot`) via Astro Content Collections (`src/content/projects/*.json`).
 - **Midnight Pixel OS ↔ Zine Paper Themes**: Toggle between deep nocturnal pixel-art dark mode and warm archival zine paper mode, plus an optional retro CRT phosphor scanlines mode.
 - **Draggable Retro-OS Hero Desktop**: Full-bleed animated pixel desk canvas with an obsidian left command rail, live HKT clock, rotating pixel play disc, and draggable/dismissible project windows.
-- **Interactive Replacement for Legacy Chatbot (`NEKO-OS`)**:
-  - Pettable corner pixel cat mascot with stepped RPG speech bubble
-  - Draggable `KELVIN.OS` interactive terminal (`⌘K` / `Ctrl+K`) with real commands (`ls`, `open bridge`, `open news`, `neofetch`, `exp`, `skills`, `synth`, `theme`, `crt`, `cat`, `resume`)
+- **Interactive Replacement for Legacy Chatbot (`MARU-OS`)**:
+  - Pettable corner pixel cat companion modeled after Maru (American Shorthair) with stepped RPG speech bubble
+  - Draggable `KELVIN.OS` interactive terminal (`⌘K` / `Ctrl+K`) with real commands (`ls`, `open bridge`, `open news`, `neofetch`, `exp`, `skills`, `synth`, `theme`, `crt`, `maru`, `resume`)
   - Pure Web Audio API midnight lo-fi chiptune synth (`KELVIN SOUNDS`) with 3 procedural tracks, live Canvas CRT spectrum visualizer, and 8 playable pentatonic synth keys (`A–K`)
 - **Privacy-Safe Printable Resume (`/resume`)**: Sanitized public engineering resume with `@media print` styling (email + Hong Kong + GitHub only).
 

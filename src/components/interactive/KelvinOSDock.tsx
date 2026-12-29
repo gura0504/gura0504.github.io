@@ -10,7 +10,8 @@ import {
   type ProjectSummary,
 } from '../../lib/osBus';
 import { PENTATONIC_PADS, SYNTH_TRACKS, synthEngine } from '../../lib/synthEngine';
-import { PixelCatMascot, PixelDiscIcon, PixelTerminalIcon } from './PixelIcons';
+import { MaruSprite, type MaruMood } from './MaruSprite';
+import { PixelDiscIcon, PixelTerminalIcon } from './PixelIcons';
 
 interface Props {
   projects: ProjectSummary[];
@@ -24,23 +25,23 @@ interface TermLine {
   linkLabel?: string;
 }
 
-const CAT_QUIPS = [
-  'Purr... drag the desktop windows or press ⌘K!',
+const MARU_QUIPS = [
+  'Purr... I’m Maru! Drag the desktop windows or press ⌘K.',
   'Fun fact: Japan Bridge Coach runs real MuJoCo physics!',
-  'Daily News Bot wakes up at 08:00 HKT so I can keep napping.',
-  'Try clicking ♪ SYNTH for late-night lo-fi chiptune beats.',
-  'Type `neofetch` in CLI to inspect Kelvin’s specs!',
+  'Daily News Bot wakes up at 08:00 HKT while I nap.',
+  'Try ♪ SYNTH — I’ll put on my emerald headphones!',
+  'Type `neofetch` or `maru` in CLI to say hi.',
   'Toggle ZINE MODE for warm sketchbook paper vibes.',
-  'Meow! Zero backend required — 100% static Astro + React.',
+  'Meow! 100% static Astro + React — zero backend needed.',
 ];
 
-const QUICK_COMMANDS = ['ls', 'open bridge', 'open news', 'neofetch', 'exp', 'synth', 'theme', 'crt', 'help'];
+const QUICK_COMMANDS = ['ls', 'open bridge', 'open news', 'neofetch', 'maru', 'exp', 'synth', 'theme', 'crt', 'help'];
 
 export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
-  // Pixel Cat Mascot state
+  // Maru-OS Companion state
   const [pets, setPets] = useState(0);
-  const [catMood, setCatMood] = useState<'idle' | 'happy' | 'vibing' | 'coding'>('idle');
-  const [quip, setQuip] = useState('Meow! Click me to pet, or launch >_ CLI / ♪ SYNTH.');
+  const [catMood, setCatMood] = useState<MaruMood>('idle');
+  const [quip, setQuip] = useState('Meow! I’m Maru — tap me to pet, or open >_ CLI / ♪ SYNTH.');
   const [heartKey, setHeartKey] = useState(0);
   const [bubbleCollapsed, setBubbleCollapsed] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
@@ -140,7 +141,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
         { kind: 'normal', text: '  synth / play      Toggle KELVIN SOUNDS midnight lo-fi deck' },
         { kind: 'normal', text: '  theme             Switch between Midnight OS & Zine Paper' },
         { kind: 'normal', text: '  crt               Toggle retro CRT scanlines' },
-        { kind: 'normal', text: '  cat               Pet the desk cat mascot' },
+        { kind: 'normal', text: '  maru / cat        Pet Maru (MARU-OS companion)' },
         { kind: 'normal', text: '  clear             Clear terminal buffer' },
       ]);
       return;
@@ -294,9 +295,9 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
       return;
     }
 
-    if (cmd === 'cat' || cmd === 'meow' || cmd === 'pet') {
+    if (cmd === 'maru' || cmd === 'cat' || cmd === 'meow' || cmd === 'pet') {
       handlePetCat();
-      appendLines([{ kind: 'accent', text: '  /\\_/\\  Purrrr~ (+1 pet to Neko-OS!)' }]);
+      appendLines([{ kind: 'accent', text: '  /\\_/\\  Purrrr~ (+1 pet to Maru-OS!)' }]);
       return;
     }
 
@@ -416,7 +417,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
     setHeartKey((k) => k + 1);
     setCatMood('happy');
     setBubbleCollapsed(false);
-    setQuip(CAT_QUIPS[nextPets % CAT_QUIPS.length]);
+    setQuip(MARU_QUIPS[nextPets % MARU_QUIPS.length]);
     synthEngine.playSfx('chirp');
     window.setTimeout(() => {
       setCatMood(synthEngine.isPlaying() ? 'vibing' : termOpen ? 'coding' : 'idle');
@@ -681,7 +682,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
 
               <button
                 type="button"
-                className="neko-mini-btn"
+                className="maru-mini-btn"
                 style={{ borderColor: '#34d399' }}
                 onClick={() => {
                   const next = !sfxOn;
@@ -731,28 +732,28 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
         </div>
       )}
 
-      {/* 3. Corner Pixel Cat Mascot Dock (ZUTOMAYO Uniguri Homage) */}
-      <div className="neko-dock" aria-label="NEKO-OS Companion Dock">
-        <div className="neko-widget">
+      {/* 3. Corner Maru-OS Companion Dock (Silver Classic Tabby American Shorthair) */}
+      <div className="maru-dock" aria-label="MARU-OS Companion Dock">
+        <div className="maru-widget">
           <button
             type="button"
-            id="neko-mascot-btn"
-            className="neko-sprite-btn"
+            id="maru-mascot-btn"
+            className="maru-sprite-btn"
             onClick={handlePetCat}
-            title="Pet Neko-OS!"
-            aria-label={`Pet desk cat mascot. Petted ${pets} times.`}
+            title="Pet Maru!"
+            aria-label={`Pet Maru (MARU-OS companion). Petted ${pets} times.`}
           >
             {heartKey > 0 && (
-              <span key={heartKey} className="neko-heart-pop" aria-hidden="true">
+              <span key={heartKey} className="maru-heart-pop" aria-hidden="true">
                 ♥
               </span>
             )}
-            <PixelCatMascot mood={catMood} size={62} />
+            <MaruSprite mood={catMood} size={76} />
           </button>
 
           {!bubbleCollapsed ? (
-            <div className="neko-bubble">
-              <div className="neko-quip">
+            <div className="maru-bubble">
+              <div className="maru-quip">
                 {quip}{' '}
                 {pets > 0 && (
                   <span style={{ color: '#be123c', fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>
@@ -760,11 +761,11 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
                   </span>
                 )}
               </div>
-              <div className="neko-controls">
+              <div className="maru-controls">
                 <button
                   type="button"
                   id="dock-cli-btn"
-                  className={`neko-mini-btn ${termOpen ? 'neko-mini-btn--active' : ''}`}
+                  className={`maru-mini-btn ${termOpen ? 'maru-mini-btn--active' : ''}`}
                   onClick={() => setTermOpen((prev) => !prev)}
                 >
                   &gt;_ CLI
@@ -772,7 +773,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
                 <button
                   type="button"
                   id="dock-synth-btn"
-                  className={`neko-mini-btn ${synthOpen || isPlaying ? 'neko-mini-btn--active' : ''}`}
+                  className={`maru-mini-btn ${synthOpen || isPlaying ? 'maru-mini-btn--active' : ''}`}
                   onClick={() => setSynthOpen((prev) => !prev)}
                 >
                   ♪ {isPlaying ? 'ON AIR' : 'SYNTH'}
@@ -780,7 +781,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
                 {showTopBtn && (
                   <button
                     type="button"
-                    className="neko-mini-btn neko-mini-btn--ghost"
+                    className="maru-mini-btn maru-mini-btn--ghost"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     aria-label="Back to top"
                   >
@@ -789,9 +790,9 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
                 )}
                 <button
                   type="button"
-                  className="neko-mini-btn neko-mini-btn--ghost"
+                  className="maru-mini-btn maru-mini-btn--ghost"
                   onClick={() => setBubbleCollapsed(true)}
-                  aria-label="Minimize cat speech bubble"
+                  aria-label="Minimize Maru speech bubble"
                   title="Minimize"
                 >
                   _
@@ -801,11 +802,11 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
           ) : (
             <button
               type="button"
-              className="neko-mini-btn"
+              className="maru-mini-btn"
               onClick={() => setBubbleCollapsed(false)}
-              aria-label="Expand NEKO-OS dock"
+              aria-label="Expand MARU-OS dock"
             >
-              NEKO-OS ▲
+              MARU-OS ▲
             </button>
           )}
         </div>
