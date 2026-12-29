@@ -17,7 +17,7 @@
   "stack": ["Python", "Gemini API", "GitHub Actions", "Discord Webhooks", "GitHub Pages"],
   "liveUrl": "https://gura0504.github.io/daily-news-bot/",
   "repoUrl": "https://github.com/gura0504/daily-news-bot",
-  "coverImage": "/assets/projects/daily-news-cover.jpg",
+  "coverImage": "/assets/projects/daily-news-cover.webp",
   "coverAlt": "16-bit pixel art midnight news desk with emerald CRT monitor, cassette deck, sleeping cat, and city skyline",
   "featuredOnDesktop": true,
   "badgeLabel": "WEB READER + BOT"

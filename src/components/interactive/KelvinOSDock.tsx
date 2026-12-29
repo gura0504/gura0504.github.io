@@ -83,15 +83,25 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
     termEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [lines, termOpen]);
 
-  // Focus input when opening terminal
+  // Focus input on desktop when opening terminal; keep keyboard closed & collapse cat dock on mobile
   useEffect(() => {
     if (termOpen) {
       setCatMood(isPlaying ? 'vibing' : 'coding');
-      window.setTimeout(() => termInputRef.current?.focus(), 60);
+      if (window.innerWidth > 640) {
+        window.setTimeout(() => termInputRef.current?.focus(), 60);
+      } else {
+        setBubbleCollapsed(true);
+      }
     } else if (!isPlaying) {
       setCatMood('idle');
     }
   }, [termOpen, isPlaying]);
+
+  useEffect(() => {
+    if (synthOpen && window.innerWidth <= 640) {
+      setBubbleCollapsed(true);
+    }
+  }, [synthOpen]);
 
   // Show scroll-to-top micro button on cat dock and default-collapse bubble on mobile
   useEffect(() => {
@@ -191,19 +201,31 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
     }
 
     if (cmd === 'neofetch') {
+      const compact = typeof window !== 'undefined' && window.innerWidth <= 560;
       appendLines([
         {
           kind: 'accent',
-          text: [
-            '  /\\_/\\   gura0504@kelvin-os',
-            ' ( o.o )  --------------------------',
-            '  > ^ <   OS:       KELVIN.OS v2.6 (Astro + React 19)',
-            '          Host:     Hong Kong (HKT · UTC+8)',
-            '          Exp:      4+ Years (GCIS, RHEL, Full Stack)',
-            '          Degree:   CUHK BEng InfoEng (Minor CS)',
-            '          Portals:  japan-bridge-coach, daily-news-bot',
-            `          Theme:    ${getTheme().toUpperCase()} | CRT: ${getCrt() ? 'ON' : 'OFF'}`,
-          ].join('\n'),
+          text: compact
+            ? [
+                ' /\\_/\\  gura0504@kelvin-os',
+                '( o.o ) ---------------------',
+                ' > ^ <  OS: KELVIN.OS v2.6',
+                'Base:    Hong Kong (UTC+8)',
+                'Exp:     4+ Yrs Full Stack',
+                'Degree:  CUHK BEng InfoEng',
+                'Portals: bridge-coach, news-bot',
+                `Mode:    ${getTheme().toUpperCase()} | CRT:${getCrt() ? 'ON' : 'OFF'}`,
+              ].join('\n')
+            : [
+                '  /\\_/\\   gura0504@kelvin-os',
+                ' ( o.o )  --------------------------',
+                '  > ^ <   OS:       KELVIN.OS v2.6 (Astro + React 19)',
+                '          Host:     Hong Kong (HKT · UTC+8)',
+                '          Exp:      4+ Years (GCIS, RHEL, Full Stack)',
+                '          Degree:   CUHK BEng InfoEng (Minor CS)',
+                '          Portals:  japan-bridge-coach, daily-news-bot',
+                `          Theme:    ${getTheme().toUpperCase()} | CRT: ${getCrt() ? 'ON' : 'OFF'}`,
+              ].join('\n'),
         },
       ]);
       return;
@@ -550,7 +572,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
 
           <form className="term-input-row" onSubmit={handleTermSubmit}>
             <label htmlFor="kelvin-term-input" className="term-prompt">
-              gura0504@hk:~$
+              <span className="term-prompt-host">gura0504@hk:</span>~$
             </label>
             <input
               ref={termInputRef}
@@ -560,7 +582,7 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
               value={termInput}
               onChange={(e) => setTermInput(e.target.value)}
               onKeyDown={handleTermKeyDown}
-              placeholder="type 'help', 'ls', 'open bridge', 'neofetch'..."
+              placeholder="help, ls, open bridge..."
               autoComplete="off"
               spellCheck={false}
             />
@@ -683,7 +705,8 @@ export const KelvinOSDock: React.FC<Props> = ({ projects }) => {
                 }}
               >
                 <span>PENTATONIC JAM PADS</span>
-                <span>CLICK OR KEYS [A-K]</span>
+                <span className="synth-hint-desktop">CLICK OR KEYS [A-K]</span>
+                <span className="synth-hint-mobile">TAP PADS TO JAM</span>
               </div>
               <div className="synth-pads">
                 {PENTATONIC_PADS.map((pad) => (

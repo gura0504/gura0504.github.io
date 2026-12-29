@@ -91,6 +91,13 @@ export const NavigationShell: React.FC = () => {
     };
   }, [drawerOpen]);
 
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [drawerOpen]);
+
   const navItems = [
     { href: '#top', label: 'TOP DESKTOP', icon: <PixelHomeIcon /> },
     { href: '#projects', label: 'PROJECTS', icon: <PixelGamepadIcon /> },

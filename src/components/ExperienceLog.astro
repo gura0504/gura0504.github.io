@@ -21,31 +21,51 @@ import { experiences, profile } from '../data/profile';
     </div>
 
     <div class="experience-feed">
-      {experiences.map((item) => (
-        <article class="exp-row">
-          <div class="exp-left">
-            <span class="exp-period">[{item.period}]</span>
-            <h3 class="exp-company">{item.company}</h3>
-            <span class="exp-location">{item.location}</span>
-          </div>
-
-          <div class="exp-right">
-            <h4 class="exp-role">{item.role}</h4>
-            <ul class="exp-bullets">
-              {item.bullets.map((bullet) => (
-                <li>
-                  <strong>{bullet.label}:</strong> {bullet.detail}
-                </li>
-              ))}
-            </ul>
-            <div class="tech-tags" aria-label={`Technologies used at ${item.company}`}>
-              {item.stack.map((tech) => (
-                <span class="tech-tag">{tech}</span>
-              ))}
+      {experiences.map((item) => {
+        const primaryBullets = item.bullets.slice(0, 2);
+        const extraBullets = item.bullets.slice(2);
+        return (
+          <article class="exp-row">
+            <div class="exp-left">
+              <span class="exp-period">[{item.period}]</span>
+              <h3 class="exp-company">{item.company}</h3>
+              <span class="exp-location">{item.location}</span>
             </div>
-          </div>
-        </article>
-      ))}
+
+            <div class="exp-right">
+              <h4 class="exp-role">{item.role}</h4>
+              <ul class="exp-bullets">
+                {primaryBullets.map((bullet) => (
+                  <li>
+                    <strong>{bullet.label}:</strong> {bullet.detail}
+                  </li>
+                ))}
+              </ul>
+
+              {extraBullets.length > 0 && (
+                <details class="exp-more" data-exp-details open>
+                  <summary class="exp-more-summary">
+                    <span>MORE HIGHLIGHTS ({extraBullets.length})</span>
+                  </summary>
+                  <ul class="exp-bullets exp-bullets--extra">
+                    {extraBullets.map((bullet) => (
+                      <li>
+                        <strong>{bullet.label}:</strong> {bullet.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+
+              <div class="tech-tags" aria-label={`Technologies used at ${item.company}`}>
+                {item.stack.map((tech) => (
+                  <span class="tech-tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
 
     <div class="edu-strip" aria-label="Education and languages">
@@ -62,3 +82,13 @@ import { experiences, profile } from '../data/profile';
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    if (window.innerWidth <= 640) {
+      document.querySelectorAll('[data-exp-details]').forEach(function (el) {
+        el.removeAttribute('open');
+      });
+    }
+  })();
+</script>

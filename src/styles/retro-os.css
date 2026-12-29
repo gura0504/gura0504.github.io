@@ -2153,6 +2153,362 @@
   color: #111318;
 }
 
+/* --------------------------------------------------------------------------
+   13. EXPERIENCE PROGRESSIVE DISCLOSURE & SYNTH RESPONSIVE HINTS
+   -------------------------------------------------------------------------- */
+.exp-more {
+  margin-top: 0.15rem;
+}
+
+.exp-more-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  padding: 0.48rem 0.78rem;
+  min-height: 40px;
+  user-select: none;
+}
+
+.exp-more-summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-more-summary::before {
+  content: '+';
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.exp-more[open] > .exp-more-summary::before {
+  content: '−';
+}
+
+.exp-bullets--extra {
+  margin-top: 0.65rem;
+}
+
+@media (min-width: 641px) {
+  .exp-more-summary {
+    display: none;
+  }
+
+  .exp-bullets--extra {
+    margin-top: 0;
+  }
+}
+
+.synth-hint-mobile {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   14. MOBILE & TABLET UX REFINEMENTS (Zero Overflow, Zero CLS, 44px Targets)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  /* Hide decorative desktop floating windows on tablet/mobile to prevent duplicate
+     project cards right above #projects and guarantee zero edge clipping */
+  .hero-windows-layer {
+    display: none !important;
+  }
+
+  .hero-float-win {
+    right: auto !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  .hero-desktop {
+    min-height: 100svh;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: clamp(3rem, 7vw, 4.25rem);
+  }
+
+  .section-head {
+    margin-bottom: 1.85rem;
+    padding-bottom: 1.15rem;
+  }
+
+  /* Header comfortable mobile touch targets (40–42px) */
+  .top-nav {
+    height: 62px;
+  }
+
+  .hamburger-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .drawer-close-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-tool-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.62rem;
+    font-size: 0.76rem;
+  }
+
+  /* Compact Hero telemetry & zero-CLS 2-line typewriter reservation */
+  .hero-desktop {
+    padding-top: 62px;
+    min-height: calc(100svh);
+  }
+
+  .hero-stage {
+    padding: 1rem 1rem 1.35rem;
+    gap: 0.85rem;
+  }
+
+  .hero-stage-top {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+  }
+
+  .hero-telemetry {
+    gap: 0.35rem;
+  }
+
+  .hero-telemetry-chip {
+    font-size: 0.66rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .hero-telemetry-chip--desktop {
+    display: none;
+  }
+
+  .play-disc-btn {
+    padding: 0.38rem 0.65rem 0.38rem 0.45rem;
+    gap: 0.55rem;
+  }
+
+  .play-disc-vinyl {
+    width: 32px;
+    height: 32px;
+  }
+
+  .play-disc-label {
+    font-size: 0.6rem;
+  }
+
+  .play-disc-sub {
+    font-size: 0.76rem;
+  }
+
+  .hero-headline-block {
+    padding-block: 0.75rem 0.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.45rem, 11vw, 3.1rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-typewriter {
+    font-size: 1.18rem;
+    line-height: 1.35;
+    min-height: 3.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-summary {
+    font-size: 0.94rem;
+    line-height: 1.58;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-cta-row {
+    gap: 0.65rem;
+  }
+
+  .hero-cta-row .ink-btn {
+    min-height: 44px;
+  }
+
+  /* Compact Slot 03 Standby card on mobile */
+  .project-card--standby .pixel-bubble,
+  .project-card--standby .slot-empty-visual {
+    display: none;
+  }
+
+  .project-card--standby .project-slot-empty {
+    padding: 1.1rem;
+    gap: 0.85rem;
+  }
+
+  /* Tighter Experience pills on mobile */
+  .exp-row {
+    padding-block: 1.65rem;
+  }
+
+  .exp-row .tech-tag {
+    font-size: 0.69rem;
+    padding: 0.16rem 0.44rem;
+  }
+
+  /* Footer accessible 44px touch targets + clearance for NEKO-OS dock */
+  .footer-contact-line a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer-link-list {
+    gap: 0.1rem;
+  }
+
+  .footer-link-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-lower {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Touch-friendly Retro-OS Window Controls */
+  .os-window-bar {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .os-win-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.84rem;
+  }
+
+  /* KELVIN.OS Mobile Terminal: 16px input (no iOS zoom), short prompt, swipeable chips */
+  .terminal-window,
+  .synth-window {
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem)) !important;
+    max-height: calc(100svh - 74px);
+  }
+
+  .term-prompt-host {
+    display: none;
+  }
+
+  .term-input {
+    font-size: 16px;
+    min-height: 36px;
+  }
+
+  .term-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.5rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .term-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .term-chip {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0.35rem 0.68rem;
+    font-size: 0.78rem;
+  }
+
+  /* KELVIN SOUNDS Mobile Synth: chunky 4x2 thumb pads & touch copy */
+  .synth-hint-desktop {
+    display: none;
+  }
+
+  .synth-hint-mobile {
+    display: inline;
+  }
+
+  .synth-transport .ink-btn,
+  .synth-transport .neko-mini-btn {
+    min-height: 40px;
+  }
+
+  .synth-pads {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .synth-pad {
+    height: 54px;
+    font-size: 0.78rem;
+  }
+
+  /* NEKO-OS Corner Dock: safe-area aware, larger touch controls */
+  .neko-dock {
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));
+  }
+
+  .neko-bubble {
+    max-width: min(296px, calc(100vw - 1.5rem));
+    padding: 0.65rem 0.75rem;
+  }
+
+  .neko-mini-btn {
+    min-height: 36px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.68rem;
+  }
+
+  /* Sanitized /resume Mobile Readability: wider content area & stacked skills table */
+  .resume-shell {
+    padding-block: 1.5rem 3.5rem;
+  }
+
+  .resume-sheet {
+    padding: 1.25rem 1.1rem;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .resume-skills-table,
+  .resume-skills-table tbody,
+  .resume-skills-table tr,
+  .resume-skills-table th,
+  .resume-skills-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .resume-skills-table tr {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid #d1d5db;
+  }
+
+  .resume-skills-table th {
+    padding: 0 0 0.2rem;
+    border-bottom: 0;
+    color: #047857;
+    font-size: 0.86rem;
+  }
+
+  .resume-skills-table td {
+    padding: 0;
+    border-bottom: 0;
+    line-height: 1.55;
+  }
+}
+
 @media print {
   body,
   html {

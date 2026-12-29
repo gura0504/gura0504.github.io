@@ -58,7 +58,7 @@ export const HeroDesktop: React.FC<Props> = ({ projects }) => {
     desktopProjects.map((p, idx) => ({
       slug: p.slug,
       x: idx === 0 ? 0 : -64,
-      y: idx === 0 ? -26 : 322,
+      y: idx === 0 ? -4 : 334,
       z: 26 + idx,
       closed: false,
     }))
@@ -198,7 +198,7 @@ export const HeroDesktop: React.FC<Props> = ({ projects }) => {
         ...w,
         closed: false,
         x: idx === 0 ? 0 : -64,
-        y: idx === 0 ? -26 : 322,
+        y: idx === 0 ? -4 : 334,
         z: 26 + idx,
       }))
     );
@@ -331,8 +331,8 @@ export const HeroDesktop: React.FC<Props> = ({ projects }) => {
         <div className="hero-stage-top">
           <div className="hero-telemetry">
             <span className="hero-telemetry-chip">GURA0504.GITHUB.IO</span>
-            <span className="hero-telemetry-chip">HONG KONG · 4+ YRS EXP</span>
-            <span className="hero-telemetry-chip">2 LIVE PORTALS</span>
+            <span className="hero-telemetry-chip">HK · 4+ YRS EXP</span>
+            <span className="hero-telemetry-chip hero-telemetry-chip--desktop">2 LIVE PORTALS</span>
           </div>
 
           <button

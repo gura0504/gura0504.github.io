@@ -125,7 +125,7 @@ export const ProjectLaunchpad: React.FC<Props> = ({ projects }) => {
 
           {/* Future-ready Slot 03 Cartridge Card when viewing ALL */}
           {selected === 'ALL' && (
-            <aside className="project-card" aria-label="Upcoming project slot">
+            <aside className="project-card project-card--standby" aria-label="Upcoming project slot">
               <div className="project-meta-row">
                 <span>[NEXT.BUILD]</span>
                 <span className="status-tag" style={{ opacity: 0.72 }}>
