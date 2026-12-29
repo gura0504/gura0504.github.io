@@ -1,0 +1,48 @@
+---
+import { skillDomains } from '../data/profile';
+
+const iconSvg: Record<string, string> = {
+  cloud: `<svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="6" height="2"/><rect x="3" y="6" width="10" height="2"/><rect x="2" y="8" width="12" height="4"/><rect x="3" y="12" width="10" height="1"/></svg>`,
+  server: `<svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="12" height="4"/><rect x="2" y="7" width="12" height="4"/><rect x="2" y="12" width="12" height="2"/><rect x="4" y="3" width="2" height="2" fill="#080a0e"/><rect x="4" y="8" width="2" height="2" fill="#080a0e"/></svg>`,
+  frontend: `<svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="10"/><rect x="3" y="4" width="10" height="6" fill="#080a0e"/><rect x="5" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="5" y="13" width="6" height="1"/></svg>`,
+  database: `<svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="10" height="3"/><rect x="3" y="6" width="10" height="3"/><rect x="3" y="10" width="10" height="4"/></svg>`,
+  radar: `<svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="11" width="2" height="3"/><rect x="5" y="8" width="2" height="6"/><rect x="8" y="5" width="2" height="9"/><rect x="11" y="2" width="3" height="12"/></svg>`,
+};
+---
+
+<section class="section" id="skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-main">
+        <div class="section-kicker-row">
+          <span class="section-badge">TECH STACK</span>
+          <span class="section-index">03 // CORE CAPABILITIES</span>
+        </div>
+        <h2 id="skills-heading" class="section-title">Systems &amp; Full-Stack Matrix</h2>
+        <p class="section-subtitle">
+          From hardened RHEL government cloud infrastructure and Java/J2EE containerization to reactive frontends and observability stacks.
+        </p>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      {skillDomains.map((domain) => (
+        <article class="stack-card">
+          <div class="stack-card-head">
+            <div class="stack-card-title-wrap">
+              <span class="stack-icon-box" set:html={iconSvg[domain.icon]} />
+              <h3 class="stack-card-title">{domain.title}</h3>
+            </div>
+            <span class="stack-card-code">{domain.code}</span>
+          </div>
+          <p class="stack-card-desc">{domain.description}</p>
+          <div class="stack-pills">
+            {domain.items.map((tech) => (
+              <span class="stack-pill">{tech}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import { experiences, profile } from '../data/profile';
+---
+
+<section class="section section-alt" id="experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-main">
+        <div class="section-kicker-row">
+          <span class="section-badge">EXPERIENCE LOG</span>
+          <span class="section-index">02 // CAREER HISTORY</span>
+        </div>
+        <h2 id="experience-heading" class="section-title">Production &amp; Engineering Track</h2>
+        <p class="section-subtitle">
+          4+ years shipping secure, high-availability government and enterprise platforms across Hong Kong.
+        </p>
+      </div>
+      <a href="/resume" class="ink-btn ink-btn-secondary" id="exp-resume-link">
+        VIEW PRINT RESUME →
+      </a>
+    </div>
+
+    <div class="experience-feed">
+      {experiences.map((item) => (
+        <article class="exp-row">
+          <div class="exp-left">
+            <span class="exp-period">[{item.period}]</span>
+            <h3 class="exp-company">{item.company}</h3>
+            <span class="exp-location">{item.location}</span>
+          </div>
+
+          <div class="exp-right">
+            <h4 class="exp-role">{item.role}</h4>
+            <ul class="exp-bullets">
+              {item.bullets.map((bullet) => (
+                <li>
+                  <strong>{bullet.label}:</strong> {bullet.detail}
+                </li>
+              ))}
+            </ul>
+            <div class="tech-tags" aria-label={`Technologies used at ${item.company}`}>
+              {item.stack.map((tech) => (
+                <span class="tech-tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="edu-strip" aria-label="Education and languages">
+      <div>
+        <div class="edu-label">EDUCATION // {profile.education.period}</div>
+        <div class="edu-degree">{profile.education.degree}</div>
+        <div class="edu-school">{profile.education.institution}</div>
+      </div>
+      <div>
+        <div class="edu-label">LANGUAGES &amp; BASE</div>
+        <div class="edu-degree">{profile.location} (HKT · UTC+8)</div>
+        <div class="edu-school">{profile.languages.join(' · ')}</div>
+      </div>
+    </div>
+  </div>
+</section>

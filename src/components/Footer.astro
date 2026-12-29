@@ -1,0 +1,101 @@
+---
+import { profile } from '../data/profile';
+import type { ProjectSummary } from '../lib/osBus';
+
+interface Props {
+  projects: ProjectSummary[];
+}
+
+const { projects } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="contact">
+  <span class="spectrum-bar" aria-hidden="true"></span>
+
+  <div class="footer-upper">
+    <div class="container footer-upper-grid">
+      <div>
+        <div class="footer-heading">OPERATOR CONTACT</div>
+        <div class="footer-contact-line">
+          <strong>Email:</strong>
+          <a href={`mailto:${profile.email}`} style="text-decoration: underline; text-underline-offset: 3px;">
+            {profile.email}
+          </a>
+        </div>
+        <div class="footer-contact-line">
+          <strong>Location:</strong>
+          <span>{profile.location} (HKT · UTC+8)</span>
+        </div>
+        <div class="footer-contact-line">
+          <strong>GitHub:</strong>
+          <a
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: underline; text-underline-offset: 3px;"
+          >
+            github.com/{profile.handle}
+          </a>
+        </div>
+        <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          <button type="button" class="ink-btn ink-btn-dark" id="copy-email-btn" data-email={profile.email}>
+            COPY EMAIL
+          </button>
+          <a href="/resume" class="ink-btn ink-btn-secondary" style="background: #f4f2eb; color: #0a0c10; border-color: #0a0c10;">
+            PRINTABLE RESUME
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">LIVE PROJECT PORTALS</div>
+        <ul class="footer-link-list">
+          {projects.map((p) => (
+            <li>
+              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+                ↗ {p.title} ({p.codename})
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">DIRECTORY</div>
+        <ul class="footer-link-list">
+          <li><a href="#top">00. DESKTOP TOP</a></li>
+          <li><a href="#projects">01. PROJECT HUB</a></li>
+          <li><a href="#experience">02. EXPERIENCE LOG</a></li>
+          <li><a href="#skills">03. TECH STACK</a></li>
+          <li><a href="#about">04. ABOUT DESK</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-lower">
+    <div class="container footer-lower-inner">
+      <span>ALL RIGHTS RESERVED {currentYear} © {profile.shortName.toUpperCase()} ({profile.handle.toUpperCase()})</span>
+      <span>KELVIN.OS // ASTRO + REACT // PRESS ⌘K FOR TERMINAL</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('copy-email-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-email') || '';
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(email).then(function () {
+        var original = btn.textContent;
+        btn.textContent = 'COPIED ✓';
+        setTimeout(function () {
+          btn.textContent = original;
+        }, 1800);
+      });
+    });
+  })();
+</script>

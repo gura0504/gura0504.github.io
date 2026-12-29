@@ -1,0 +1,24 @@
+{
+  "order": 2,
+  "slug": "daily-news-bot",
+  "codename": "NEWS_DIGEST.SH",
+  "cliAlias": "news",
+  "title": "Daily News Bot & Reader",
+  "subtitle": "AI Briefing Pipeline + Web Reader",
+  "releaseDate": "2026.12",
+  "category": "Automation",
+  "status": "LIVE",
+  "summary": "Zero-cost daily news digest powered by Python, Google Gemini, GitHub Actions, and Discord rich embeds—automatically publishing a Paper/Sepia/Night Web Reader every morning.",
+  "highlights": [
+    "Declarative YAML corner system covering Global News, Tech & AI, and Japan Music",
+    "Editorial GitHub Pages Web Reader with search, saved reading list, and 90-day archive",
+    "Cross-day URL deduplication & automatic multi-model Gemini free-tier fallback"
+  ],
+  "stack": ["Python", "Gemini API", "GitHub Actions", "Discord Webhooks", "GitHub Pages"],
+  "liveUrl": "https://gura0504.github.io/daily-news-bot/",
+  "repoUrl": "https://github.com/gura0504/daily-news-bot",
+  "coverImage": "/assets/projects/daily-news-cover.jpg",
+  "coverAlt": "16-bit pixel art midnight news desk with emerald CRT monitor, cassette deck, sleeping cat, and city skyline",
+  "featuredOnDesktop": true,
+  "badgeLabel": "WEB READER + BOT"
+}

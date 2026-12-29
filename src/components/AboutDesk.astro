@@ -1,0 +1,50 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section class="section section-alt" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-main">
+        <div class="section-kicker-row">
+          <span class="section-badge">ABOUT DESK</span>
+          <span class="section-index">04 // OPERATOR PROFILE</span>
+        </div>
+        <h2 id="about-heading" class="section-title">Late-Night Builder &amp; Systems Engineer</h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <figure class="about-frame">
+        <div class="about-frame-bar">
+          <span>CAM_02 // NIGHT_DESK.GIF</span>
+          <span>HKT · LIVE</span>
+        </div>
+        <img
+          src="/assets/pixel-art-cat.gif"
+          alt="Pixel art animation of a cat resting on a glowing desk beside a midnight city window"
+          class="about-cat-img pixelated"
+        />
+        <figcaption class="about-frame-caption">
+          <span>OPERATOR: {profile.handle.toUpperCase()}</span>
+          <span>STATUS: SHIPPING</span>
+        </figcaption>
+      </figure>
+
+      <div class="about-copy">
+        {profile.aboutParagraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+
+        <div class="about-facts">
+          {profile.quickFacts.map((fact) => (
+            <div class="about-fact">
+              <div class="about-fact-val">{fact.value}</div>
+              <div class="about-fact-lbl">{fact.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

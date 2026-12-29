@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { experiences, profile, skillDomains } from '../data/profile';
+---
+
+<Layout
+  title={`Resume — ${profile.fullName}`}
+  description={`Public engineering resume of ${profile.fullName} (${profile.role}, ${profile.location}).`}
+>
+  <main id="main-content" class="resume-shell">
+    <div class="container">
+      <div class="resume-toolbar no-print">
+        <a href="/" class="ink-btn ink-btn-secondary">← BACK TO KELVIN.OS</a>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" class="ink-btn" id="print-resume-btn">
+            PRINT / SAVE AS PDF
+          </button>
+        </div>
+      </div>
+
+      <article class="resume-sheet" aria-label="Sanitized public resume">
+        <header class="resume-header">
+          <div>
+            <h1 class="resume-name">{profile.fullName}</h1>
+            <p class="resume-role">{profile.role}</p>
+            <p style="font-family: var(--font-mono); font-size: 0.78rem; color: #4b5563; margin-top: 0.45rem;">
+              Languages: {profile.languages.join(' · ')}
+            </p>
+          </div>
+          <div class="resume-contact">
+            <span>{profile.location}</span>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
+              github.com/{profile.handle}
+            </a>
+          </div>
+        </header>
+
+        <section class="resume-section">
+          <h2>Professional Summary</h2>
+          <p style="font-size: 0.94rem; line-height: 1.65; color: #1f2937;">
+            {profile.professionalSummary}
+          </p>
+        </section>
+
+        <section class="resume-section">
+          <h2>Work Experience</h2>
+          {experiences.map((exp) => (
+            <div class="resume-exp-item">
+              <div class="resume-exp-head">
+                <h3>{exp.role} | {exp.company}</h3>
+                <span class="resume-exp-dates">{exp.period}</span>
+              </div>
+              <ul class="resume-list">
+                {exp.bullets.map((b) => (
+                  <li>
+                    <strong>{b.label}:</strong> {b.detail}
+                  </li>
+                ))}
+              </ul>
+              <p style="font-family: var(--font-mono); font-size: 0.78rem; color: #4b5563; margin-top: 0.45rem;">
+                <strong>Stack:</strong> {exp.stack.join(', ')}
+              </p>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h2>Technical Skills</h2>
+          <table class="resume-skills-table">
+            <tbody>
+              {skillDomains.map((domain) => (
+                <tr>
+                  <th>{domain.title}</th>
+                  <td>{domain.items.join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="resume-section">
+          <h2>Education</h2>
+          <div class="resume-exp-head">
+            <h3>{profile.education.degree}</h3>
+            <span class="resume-exp-dates">{profile.education.period}</span>
+          </div>
+          <p style="font-size: 0.92rem; color: #374151;">{profile.education.institution}</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var printBtn = document.getElementById('print-resume-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</Layout>

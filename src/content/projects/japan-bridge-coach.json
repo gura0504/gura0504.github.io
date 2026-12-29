@@ -1,0 +1,24 @@
+{
+  "order": 1,
+  "slug": "japan-bridge-coach",
+  "codename": "BRIDGE_COACH.EXE",
+  "cliAlias": "bridge",
+  "title": "Japan Bridge Coach",
+  "subtitle": "3D UFO Catcher Physics Trainer",
+  "releaseDate": "2026.12",
+  "category": "Interactive",
+  "status": "LIVE",
+  "summary": "Physics-driven Japanese two-prong bridge claw machine simulator with authentic closed-before-drop mechanics, 6 arcade shop presets, and real-player capture routes.",
+  "highlights": [
+    "MuJoCo rigid-body physics engine paired with Three.js 3D cabinet rendering",
+    "78 curated Japanese arcade cases & 40 verified capture routes with step-frame inspection",
+    "Offline-capable trainer comparing live simulation posture against real arcade footage"
+  ],
+  "stack": ["Three.js", "MuJoCo", "JavaScript", "WebGL", "GitHub Pages"],
+  "liveUrl": "https://gura0504.github.io/japan-bridge-coach/",
+  "repoUrl": "https://github.com/gura0504/japan-bridge-coach",
+  "coverImage": "/assets/projects/bridge-coach-cover.jpg",
+  "coverAlt": "16-bit pixel art Japanese UFO catcher two-prong bridge claw machine in a midnight arcade",
+  "featuredOnDesktop": true,
+  "badgeLabel": "3D PHYSICS SIM"
+}

@@ -1,0 +1,155 @@
+/* ==========================================================================
+   KELVIN.OS — Design Tokens (Midnight Pixel OS × Warm Zine Paper)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-pixel: 'DotGothic16', 'Silkscreen', ui-monospace, monospace;
+  --font-pixel-cap: 'Silkscreen', 'DotGothic16', ui-monospace, monospace;
+  --font-sans: 'Space Grotesk', 'Zen Kaku Gothic New', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Y2K Cassette Spectrum Stripe (ZTMY SOUNDS motif) */
+  --spectrum-gradient: linear-gradient(
+    90deg,
+    #2dd4bf 0%,
+    #10b981 30%,
+    #f59e0b 62%,
+    #f43f5e 88%,
+    #e6e3da 100%
+  );
+
+  /* Fixed Brand Constants */
+  --ink-black: #0a0c10;
+  --paper-warm: #e6e3da;
+  --paper-bright: #f3f1ea;
+  --paper-mid: #d6d2c7;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+  --cyan-400: #2dd4bf;
+  --amber-400: #f59e0b;
+  --coral-500: #f43f5e;
+
+  /* Layout & Rhythm */
+  --container-max: 1200px;
+  --rail-width: 248px;
+  --header-height: 60px;
+  --space-section: clamp(4.5rem, 8vw, 7rem);
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-med: 260ms;
+}
+
+/* --------------------------------------------------------------------------
+   DEFAULT THEME: MIDNIGHT PIXEL OS (Dark Obsidian + Warm Paper Contrast)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='midnight'] {
+  --bg-ground: #0b0e14;
+  --bg-elevated: #121722;
+  --bg-surface: #171d2a;
+  --bg-surface-hover: #1e2638;
+  --bg-rail: #080a0e;
+  --bg-header: rgba(8, 10, 14, 0.92);
+
+  /* Warm Zine Paper contrast accents (used for RPG speech bubbles & OS dialogs) */
+  --surface-paper: #e6e3da;
+  --surface-paper-alt: #f2efe7;
+  --surface-paper-ink: #0f131a;
+  --surface-paper-muted: #4b5260;
+
+  --text-primary: #f1f3f5;
+  --text-secondary: #b3bccb;
+  --text-muted: #7f8a9d;
+  --text-inverse: #0a0c10;
+
+  --border-subtle: #252f42;
+  --border-strong: #3c4b66;
+  --border-ink: #0a0c10;
+
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-secondary: #2dd4bf;
+  --accent-warm: #f59e0b;
+  --accent-danger: #f43f5e;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-contrast-text: #06120d;
+
+  --badge-bg: #e6e3da;
+  --badge-text: #0a0c10;
+
+  --ink-btn-bg: #34d399;
+  --ink-btn-text: #06120d;
+  --ink-btn-hover-bg: #e6e3da;
+  --ink-btn-hover-text: #0a0c10;
+  --ink-btn-shadow: #05070a;
+
+  --os-win-bg: #e6e3da;
+  --os-win-text: #11141c;
+  --os-win-bar-bg: #0f172a;
+  --os-win-bar-active: #047857;
+  --os-win-bar-text: #f3f1ea;
+  --os-win-btn: #d6d2c7;
+
+  --noise-opacity: 0.045;
+  --shadow-offset: 5px 5px 0 #04060a;
+  --shadow-window: 8px 8px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   ALTERNATE THEME: ZINE PAPER (ZUTOMAYO Editorial Sketchbook Light Mode)
+   -------------------------------------------------------------------------- */
+[data-theme='zine'] {
+  --bg-ground: #e6e3da;
+  --bg-elevated: #eeece4;
+  --bg-surface: #f4f2eb;
+  --bg-surface-hover: #fbfaf6;
+  --bg-rail: #0b0d11;
+  --bg-header: rgba(230, 227, 218, 0.94);
+
+  --surface-paper: #f4f2eb;
+  --surface-paper-alt: #ffffff;
+  --surface-paper-ink: #0b0d11;
+  --surface-paper-muted: #4a505c;
+
+  --text-primary: #101319;
+  --text-secondary: #373d49;
+  --text-muted: #5a6270;
+  --text-inverse: #f4f2eb;
+
+  --border-subtle: #c6c1b3;
+  --border-strong: #101319;
+  --border-ink: #101319;
+
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-secondary: #0f766e;
+  --accent-warm: #b45309;
+  --accent-danger: #be123c;
+  --accent-soft: rgba(4, 120, 87, 0.12);
+  --accent-contrast-text: #f4f2eb;
+
+  --badge-bg: #101319;
+  --badge-text: #f4f2eb;
+
+  --ink-btn-bg: #101319;
+  --ink-btn-text: #f4f2eb;
+  --ink-btn-hover-bg: #047857;
+  --ink-btn-hover-text: #ffffff;
+  --ink-btn-shadow: #101319;
+
+  --os-win-bg: #f4f2eb;
+  --os-win-text: #101319;
+  --os-win-bar-bg: #101319;
+  --os-win-bar-active: #047857;
+  --os-win-bar-text: #f4f2eb;
+  --os-win-btn: #dedad0;
+
+  --noise-opacity: 0.06;
+  --shadow-offset: 5px 5px 0 #101319;
+  --shadow-window: 7px 7px 0 rgba(16, 19, 25, 0.45);
+}

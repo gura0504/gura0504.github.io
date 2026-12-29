@@ -1,0 +1,2184 @@
+/* ==========================================================================
+   KELVIN.OS — Retro OS Chrome, Pixel RPG Speech Bubbles, Hero Desktop,
+   Navigation Shell, Project Cards, Interactive Terminal & Synth Deck
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. STARK INK BUTTONS & TACTILE RETRO CONTROLS
+   -------------------------------------------------------------------------- */
+.ink-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--ink-btn-bg);
+  color: var(--ink-btn-text);
+  border: 2px solid var(--border-ink);
+  font-family: var(--font-pixel-cap);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink-btn-shadow);
+  transition:
+    transform var(--duration-fast) var(--ease-snappy),
+    box-shadow var(--duration-fast) var(--ease-snappy),
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+  white-space: nowrap;
+}
+
+.ink-btn:hover {
+  background: var(--ink-btn-hover-bg);
+  color: var(--ink-btn-hover-text);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink-btn-shadow);
+}
+
+.ink-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink-btn-shadow);
+}
+
+.ink-btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--border-strong);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.ink-btn-secondary:hover {
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border-color: var(--border-ink);
+}
+
+.ink-btn-dark {
+  background: #0a0c10;
+  color: #f3f1ea;
+  border: 2px solid #0a0c10;
+  box-shadow: 4px 4px 0 rgba(16, 185, 129, 0.5);
+}
+
+.ink-btn-dark:hover {
+  background: #047857;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. STEPPED 8-BIT RPG SPEECH BUBBLE (Inspired by zutomayo.net/release/)
+   -------------------------------------------------------------------------- */
+.pixel-bubble {
+  position: relative;
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border: 3px solid var(--ink-black);
+  padding: 0.85rem 1rem;
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.1),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.65),
+    4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Pixelated downward speech tail */
+.pixel-bubble--tail::before,
+.pixel-bubble--tail::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  right: 26px;
+  width: 14px;
+  height: 11px;
+}
+
+.pixel-bubble--tail::before {
+  background: var(--ink-black);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 60%, 60% 100%, 25% 100%, 25% 40%, 0 40%);
+}
+
+.pixel-bubble--tail::after {
+  bottom: -6px;
+  right: 29px;
+  width: 8px;
+  height: 7px;
+  background: var(--surface-paper);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 60%, 50% 100%, 20% 100%, 20% 35%, 0 35%);
+}
+
+/* --------------------------------------------------------------------------
+   3. AUTHENTIC RETRO OS DIALOG WINDOW (Win95 / ZUTOMAYO Hero Floating Boxes)
+   -------------------------------------------------------------------------- */
+.os-window {
+  background: var(--os-win-bg);
+  color: var(--os-win-text);
+  border: 2px solid var(--ink-black);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.25),
+    var(--shadow-window);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.os-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--os-win-bar-bg);
+  color: var(--os-win-bar-text);
+  border-bottom: 2px solid var(--ink-black);
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: grab;
+  touch-action: none;
+}
+
+.os-window-bar:active {
+  cursor: grabbing;
+}
+
+.os-window--active .os-window-bar {
+  background: var(--os-win-bar-active);
+}
+
+.os-window-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-window-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.os-win-btn {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--os-win-btn);
+  color: var(--ink-black);
+  border: 1px solid var(--ink-black);
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #7a766c;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.os-win-btn:hover {
+  background: #ffffff;
+}
+
+.os-win-btn--close:hover {
+  background: var(--coral-500);
+  color: #ffffff;
+}
+
+.os-win-btn:active {
+  box-shadow: inset 1px 1px 0 #555;
+}
+
+.os-bevel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  background: var(--os-win-btn);
+  color: var(--ink-black);
+  border: 1.5px solid var(--ink-black);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.9),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.22);
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  transition: background-color 120ms ease;
+}
+
+.os-bevel-btn:hover {
+  background: #ffffff;
+}
+
+.os-bevel-btn--primary {
+  background: #0a0c10;
+  color: #f3f1ea;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    2px 2px 0 rgba(16, 185, 129, 0.65);
+}
+
+.os-bevel-btn--primary:hover {
+  background: #047857;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. STICKY COMPACT TOP NAVIGATION BAR & ZUTOMAYO SLIDE-OUT DRAWER
+   -------------------------------------------------------------------------- */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 500;
+  background: var(--bg-header);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border-subtle);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition:
+    transform 240ms var(--ease-snappy),
+    opacity 200ms ease,
+    background-color 220ms ease;
+}
+
+.top-nav--visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .top-nav {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.top-nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 1.25rem;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.top-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hamburger-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: 2px solid var(--border-strong);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.hamburger-btn:hover {
+  background: var(--accent);
+  border-color: var(--ink-black);
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+.hamburger-btn:hover span {
+  background: var(--ink-black);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-mark-accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+[data-theme='zine'] .brand-mark-accent {
+  color: #065f46;
+}
+
+.top-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: var(--font-pixel-cap);
+  font-size: 0.68rem;
+  padding: 0.22rem 0.55rem;
+  letter-spacing: 0.08em;
+  border: 1.5px solid var(--border-ink);
+  white-space: nowrap;
+}
+
+.top-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.nav-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.65rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  transition: all 140ms ease;
+  white-space: nowrap;
+}
+
+.nav-tool-btn:hover,
+.nav-tool-btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-contrast-text);
+  border-color: var(--ink-black);
+}
+
+@media (max-width: 640px) {
+  .top-nav-inner {
+    padding-inline: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .top-nav-left {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .top-nav-badge {
+    display: none;
+  }
+
+  #nav-crt-toggle {
+    display: none;
+  }
+
+  .nav-tool-btn {
+    padding: 0.34rem 0.52rem;
+    font-size: 0.74rem;
+  }
+}
+
+/* ZUTOMAYO-Inspired Full-Height Slide-Out Navigation Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(5, 7, 11, 0.68);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.drawer-backdrop--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 86vw);
+  z-index: 750;
+  background: #064e3b;
+  color: #f3f1ea;
+  border-right: 3px solid var(--ink-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem 1.35rem;
+  transform: translateX(-104%);
+  transition: transform 280ms var(--ease-snappy);
+  box-shadow: 10px 0 32px rgba(0, 0, 0, 0.55);
+}
+
+.nav-drawer--open {
+  transform: translateX(0);
+}
+
+.nav-drawer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.nav-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed rgba(243, 241, 234, 0.35);
+}
+
+.drawer-close-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0c10;
+  color: #f3f1ea;
+  border: 2px solid #f3f1ea;
+  font-family: var(--font-pixel-cap);
+}
+
+.drawer-close-btn:hover {
+  background: var(--coral-500);
+  border-color: var(--ink-black);
+}
+
+.drawer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-pixel);
+  font-size: 1.12rem;
+  letter-spacing: 0.08em;
+  color: #f3f1ea;
+  border: 1.5px solid transparent;
+  transition: all 140ms ease;
+}
+
+.drawer-link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drawer-link:hover {
+  background: #0a0c10;
+  border-color: #34d399;
+  color: #34d399;
+  transform: translateX(4px);
+}
+
+.drawer-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(243, 241, 234, 0.35);
+}
+
+.drawer-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.5rem;
+  background: rgba(10, 12, 16, 0.65);
+  color: #f3f1ea;
+  border: 1.5px solid rgba(243, 241, 234, 0.35);
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+}
+
+.drawer-tool-btn:hover {
+  background: #e6e3da;
+  color: #0a0c10;
+  border-color: #0a0c10;
+}
+
+.drawer-footer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(243, 241, 234, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO DESKTOP CANVAS (Full-Bleed Pixel Desk + Obsidian Left Rail)
+   -------------------------------------------------------------------------- */
+.hero-desktop {
+  position: relative;
+  min-height: 100svh;
+  min-height: max(100svh, 680px);
+  display: grid;
+  grid-template-columns: var(--rail-width) 1fr;
+  background: #080a0e;
+  color: #f3f1ea;
+  border-bottom: 3px solid var(--ink-black);
+  overflow: hidden;
+}
+
+/* Obsidian Left Command Rail (ZUTOMAYO homepage signature) */
+.hero-rail {
+  position: relative;
+  z-index: 30;
+  background: var(--bg-rail);
+  border-right: 2px solid #222a3a;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.hero-rail-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hero-rail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--emerald-400);
+}
+
+.hero-rail-clock {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #9ba5b8;
+  background: #11151e;
+  border: 1px solid #252e40;
+  padding: 0.35rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hero-rail-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.52rem 0.65rem;
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: #d7dee8;
+  border: 1px solid transparent;
+  transition: all 140ms ease;
+}
+
+.hero-rail-link:hover {
+  color: #080a0e;
+  background: #34d399;
+  border-color: #080a0e;
+  transform: translateX(3px);
+}
+
+.hero-rail-divider {
+  height: 1px;
+  background: #202838;
+  margin-block: 0.4rem;
+}
+
+.hero-rail-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rail-cmd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.48rem 0.65rem;
+  background: #121722;
+  color: #e6e3da;
+  border: 1.5px solid #2b364d;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  transition: all 140ms ease;
+}
+
+.rail-cmd-btn:hover,
+.rail-cmd-btn[aria-pressed='true'] {
+  background: #e6e3da;
+  color: #080a0e;
+  border-color: #34d399;
+}
+
+.hero-rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #828ea3;
+}
+
+.hero-rail-socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.rail-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  background: #131823;
+  color: #d7dee8;
+  border: 1px solid #2a3449;
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+}
+
+.rail-social-btn:hover {
+  background: #34d399;
+  color: #080a0e;
+  border-color: #34d399;
+}
+
+/* Main Animated Pixel Art Stage */
+.hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  overflow: hidden;
+  min-height: 100%;
+}
+
+.hero-bg-pixel {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/pixel-art-bg-desk.gif');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(108deg, rgba(7, 10, 16, 0.84) 0%, rgba(7, 10, 16, 0.58) 52%, rgba(7, 10, 16, 0.72) 100%),
+    linear-gradient(180deg, rgba(7, 10, 16, 0.55) 0%, transparent 32%, rgba(7, 10, 16, 0.85) 100%);
+}
+
+/* Top Stage Bar: Spectrum Accent + Rotating Pixel Play Disc (ZUTOMAYO #btnPlay) */
+.hero-stage-top {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #d7dee8;
+}
+
+.hero-telemetry-chip {
+  background: rgba(10, 12, 16, 0.84);
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  padding: 0.28rem 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+/* Rotating Pixel Play Ring (ZUTOMAYO #btnPlay tribute) */
+.play-disc-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.65rem;
+  background: rgba(10, 12, 16, 0.88);
+  color: #f3f1ea;
+  border: 2px solid #e6e3da;
+  box-shadow: 4px 4px 0 rgba(16, 185, 129, 0.7);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.play-disc-btn:hover {
+  transform: translate(-1px, -1px);
+  background: #047857;
+  border-color: #ffffff;
+}
+
+.play-disc-vinyl {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  background: #10b981;
+  color: #080a0e;
+  border: 2px solid #080a0e;
+  box-shadow: inset 0 0 0 3px #0a0c10;
+}
+
+.play-disc-vinyl--spinning {
+  animation: pixel-spin 4s steps(12) infinite;
+  background: #2dd4bf;
+}
+
+@keyframes pixel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.play-disc-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.play-disc-label {
+  font-family: var(--font-pixel-cap);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #34d399;
+}
+
+.play-disc-sub {
+  font-family: var(--font-pixel);
+  font-size: 0.86rem;
+  color: #f3f1ea;
+}
+
+/* Main Hero Headline Block */
+.hero-headline-block {
+  position: relative;
+  z-index: 15;
+  max-width: 650px;
+  margin-block: auto;
+  padding-block: 2rem;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald-400);
+  margin-bottom: 0.75rem;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.82);
+  margin-bottom: 1rem;
+}
+
+.hero-title-pixel {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  letter-spacing: 0.09em;
+  color: #e6e3da;
+  margin-top: 0.5rem;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.hero-typewriter {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  color: #34d399;
+  min-height: 2.5rem;
+  margin-bottom: 1.15rem;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+}
+
+.hero-cursor {
+  display: inline-block;
+  width: 0.62ch;
+  height: 1em;
+  background: #34d399;
+  vertical-align: -0.14em;
+  margin-left: 4px;
+  animation: blink-step 1s steps(2) infinite;
+}
+
+@keyframes blink-step {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-summary {
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  color: #dce2ec;
+  max-width: 50ch;
+  margin-bottom: 1.85rem;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Keep primary CTA vibrant emerald on the dark pixel hero even in Zine Paper mode */
+.hero-desktop .ink-btn:not(.ink-btn-secondary) {
+  background: #34d399;
+  color: #06120d;
+  border-color: #0a0c10;
+  box-shadow: 4px 4px 0 #05070a;
+}
+
+.hero-desktop .ink-btn:not(.ink-btn-secondary):hover {
+  background: #e6e3da;
+  color: #0a0c10;
+}
+
+/* Floating Draggable Retro OS Windows Layer on Hero */
+.hero-windows-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero-float-win {
+  position: absolute;
+  width: 296px;
+  pointer-events: auto;
+}
+
+.hero-win-body {
+  padding: 0.62rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  user-select: text;
+}
+
+.hero-win-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 8.5;
+  object-fit: cover;
+  border: 2px solid var(--ink-black);
+}
+
+.hero-win-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #3f4756;
+}
+
+.hero-win-desc {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #161a22;
+}
+
+.hero-win-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding-top: 0.2rem;
+}
+
+.hero-stage-bottom {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  color: #e6e3da;
+  background: rgba(10, 12, 16, 0.82);
+  border: 1.5px solid rgba(230, 227, 218, 0.45);
+  padding: 0.42rem 0.78rem;
+  transition: all 140ms ease;
+}
+
+.hero-scroll-cue:hover {
+  background: #34d399;
+  color: #080a0e;
+  border-color: #080a0e;
+}
+
+.restore-windows-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.78rem;
+  background: var(--surface-paper);
+  color: var(--ink-black);
+  border: 2px solid var(--ink-black);
+  font-family: var(--font-pixel);
+  font-size: 0.84rem;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.75);
+}
+
+.restore-windows-btn:hover {
+  background: #34d399;
+}
+
+/* Mobile & Tablet Hero Responsive Reflow */
+@media (max-width: 1180px) {
+  .hero-desktop {
+    grid-template-columns: 1fr;
+    padding-top: var(--header-height);
+  }
+
+  .hero-rail {
+    display: none;
+  }
+
+  .hero-windows-layer {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    pointer-events: auto;
+  }
+
+  .hero-float-win {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-stage {
+    padding: 1.25rem;
+  }
+
+  .hero-stage-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .play-disc-btn {
+    align-self: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. PROJECT LAUNCHPAD (#projects — Stepped-Pixel RPG Cards)
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.filter-tab {
+  padding: 0.45rem 0.85rem;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 2px solid var(--border-subtle);
+  font-family: var(--font-pixel);
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  transition: all 140ms ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.filter-tab--active {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-color: var(--border-ink);
+  box-shadow: 3px 3px 0 var(--accent-strong);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.project-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+
+.project-bubble-title {
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--surface-paper-ink);
+  margin-bottom: 0.2rem;
+}
+
+.project-bubble-codename {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--surface-paper-muted);
+  letter-spacing: 0.04em;
+}
+
+.project-card-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-offset);
+  transition: transform 180ms var(--ease-snappy), border-color 180ms ease;
+}
+
+.project-card:hover .project-card-frame {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent);
+}
+
+.project-cover-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border-strong);
+  background: #080a0e;
+}
+
+.project-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms var(--ease-snappy);
+}
+
+.project-card:hover .project-cover-img {
+  transform: scale(1.04);
+}
+
+.project-cover-badge {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  background: rgba(10, 12, 16, 0.88);
+  color: #e6e3da;
+  border: 1.5px solid #34d399;
+  font-family: var(--font-pixel);
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+}
+
+.project-body {
+  flex: 1;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.project-summary {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.project-highlights li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.project-highlights li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.project-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.65rem;
+  padding: 0.95rem 1.2rem 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Empty Cartridge Standby Slot */
+.project-slot-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px dashed var(--border-strong);
+  background: var(--bg-elevated);
+  padding: 1.5rem;
+  min-height: 100%;
+  gap: 1.25rem;
+}
+
+.slot-empty-visual {
+  aspect-ratio: 16 / 9;
+  border: 1.5px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-pixel);
+  color: var(--text-muted);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(128, 128, 128, 0.05) 10px,
+    rgba(128, 128, 128, 0.05) 20px
+  );
+}
+
+/* --------------------------------------------------------------------------
+   7. EXPERIENCE LOG (#experience — ZUTOMAYO Editorial Horizontal-Rule Feed)
+   -------------------------------------------------------------------------- */
+.experience-feed {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--border-strong);
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem 2.5rem;
+  padding-block: 2.25rem;
+  border-bottom: 1.5px solid var(--border-subtle);
+}
+
+@media (max-width: 780px) {
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.exp-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exp-period {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.exp-company {
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.exp-location {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.exp-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.exp-role {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  color: var(--text-primary);
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.exp-bullets li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  font-size: 0.55rem;
+  color: var(--accent);
+}
+
+.exp-bullets strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.edu-strip {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border: 2px solid var(--ink-black);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+  padding: 1.5rem 1.75rem;
+}
+
+@media (max-width: 780px) {
+  .edu-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edu-label {
+  font-family: var(--font-pixel-cap);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #047857;
+  margin-bottom: 0.45rem;
+}
+
+.edu-degree {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.edu-school {
+  font-size: 0.92rem;
+  color: var(--surface-paper-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. TECH STACK MATRIX (#skills)
+   -------------------------------------------------------------------------- */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.4rem;
+}
+
+.stack-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 160ms ease, transform 160ms var(--ease-snappy);
+}
+
+.stack-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.stack-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.stack-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.stack-icon-box {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.stack-card-title {
+  font-family: var(--font-pixel);
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.stack-card-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.stack-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stack-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.25rem 0.58rem;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   9. ABOUT DESK (#about — Pixel Cat Frame + Bio)
+   -------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-frame {
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.45);
+  padding: 0.75rem;
+}
+
+.about-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  padding-bottom: 0.55rem;
+  color: var(--surface-paper-muted);
+}
+
+.about-cat-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 2px solid var(--ink-black);
+}
+
+.about-frame-caption {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--surface-paper-muted);
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.about-copy p {
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-fact {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  padding: 0.85rem 1rem;
+}
+
+.about-fact-val {
+  font-family: var(--font-pixel);
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+
+.about-fact-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. TWO-TIER EDITORIAL FOOTER (ZUTOMAYO Inspired)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 2px solid var(--border-strong);
+  margin-top: 2rem;
+}
+
+.footer-upper {
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  padding-block: 2.75rem;
+  border-bottom: 2px solid var(--ink-black);
+}
+
+.footer-upper-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 780px) {
+  .footer-upper-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-heading {
+  font-family: var(--font-pixel-cap);
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #047857;
+  margin-bottom: 0.85rem;
+}
+
+.footer-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.96rem;
+}
+
+.footer-link-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+}
+
+.footer-link-list a:hover {
+  color: #047857;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-lower {
+  background: #080a0e;
+  color: #b7c0d0;
+  padding-block: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.footer-lower-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. KELVIN.OS INTERACTIVE DOCK (Pixel Cat Mascot + Terminal + Synth Deck)
+   -------------------------------------------------------------------------- */
+.neko-dock {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.neko-dock > * {
+  pointer-events: auto;
+}
+
+.neko-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.neko-sprite-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 140ms var(--ease-snappy);
+}
+
+.neko-sprite-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.neko-sprite-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.neko-heart-pop {
+  position: absolute;
+  top: -12px;
+  right: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  color: #f43f5e;
+  text-shadow: 1px 1px 0 #000;
+  animation: heart-float 900ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes heart-float {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.25);
+  }
+}
+
+.neko-bubble {
+  max-width: 270px;
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.neko-quip {
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--surface-paper-ink);
+}
+
+.neko-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: nowrap;
+}
+
+.neko-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem 0.44rem;
+  background: #0a0c10;
+  color: #f3f1ea;
+  border: 1.5px solid #0a0c10;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.neko-mini-btn:hover,
+.neko-mini-btn--active {
+  background: #047857;
+  color: #ffffff;
+}
+
+.neko-mini-btn--ghost {
+  background: #d6d2c7;
+  color: #0a0c10;
+}
+
+.neko-mini-btn--ghost:hover {
+  background: #ffffff;
+}
+
+/* Draggable Terminal Window */
+.terminal-window {
+  position: fixed;
+  z-index: 660;
+  width: min(590px, calc(100vw - 1.5rem));
+  max-height: min(500px, calc(100vh - 6rem));
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-body {
+  background: #090c11;
+  color: #d7e3dc;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  padding: 0.85rem 1rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 220px;
+  max-height: 310px;
+  user-select: text;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 0.35rem;
+}
+
+.term-line--cmd {
+  color: #34d399;
+}
+
+.term-line--accent {
+  color: #2dd4bf;
+}
+
+.term-line--warn {
+  color: #f59e0b;
+}
+
+.term-line--err {
+  color: #f43f5e;
+}
+
+.term-link {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  background: #10151f;
+  border-top: 1px solid #222c3d;
+}
+
+.term-chip {
+  padding: 0.22rem 0.5rem;
+  background: #182132;
+  color: #cbd5e1;
+  border: 1px solid #2c3950;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.term-chip:hover {
+  background: #10b981;
+  color: #06120d;
+  border-color: #10b981;
+}
+
+.term-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background: #0b0f17;
+  border-top: 1.5px solid #243045;
+}
+
+.term-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #34d399;
+  white-space: nowrap;
+}
+
+.term-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+/* Web Audio Midnight Synth Window (ZTMY SOUNDS Tribute) */
+.synth-window {
+  position: fixed;
+  z-index: 650;
+  width: min(410px, calc(100vw - 1.5rem));
+}
+
+.synth-body {
+  background: #0a0d13;
+  color: #f1f3f5;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  user-select: none;
+}
+
+.synth-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.68rem;
+  color: #2dd4bf;
+  letter-spacing: 0.08em;
+}
+
+.synth-viz-canvas {
+  width: 100%;
+  height: 76px;
+  display: block;
+  background: #05070b;
+  border: 1.5px solid #223044;
+}
+
+.synth-tracks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.synth-track-btn {
+  padding: 0.42rem 0.35rem;
+  background: #141a26;
+  color: #c2cbd9;
+  border: 1.5px solid #2a354b;
+  font-family: var(--font-pixel);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.synth-track-btn--active {
+  background: #10b981;
+  color: #06120d;
+  border-color: #34d399;
+}
+
+.synth-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.synth-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #9ba5b8;
+}
+
+.synth-volume input[type='range'] {
+  flex: 1;
+  accent-color: #10b981;
+}
+
+.synth-pads {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+
+.synth-pad {
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+  background: #e6e3da;
+  color: #0a0c10;
+  border: 1.5px solid #0a0c10;
+  box-shadow: inset 0 -4px 0 #b8b3a6;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  transition: transform 60ms ease, background-color 60ms ease;
+}
+
+.synth-pad:hover {
+  background: #ffffff;
+}
+
+.synth-pad:active,
+.synth-pad--lit {
+  background: #34d399;
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 #047857;
+}
+
+@media (max-width: 640px) {
+  .neko-dock {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .neko-bubble {
+    max-width: 230px;
+  }
+
+  .terminal-window,
+  .synth-window {
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    bottom: 0.75rem !important;
+    top: auto !important;
+    width: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. SANITIZED PRINTABLE RESUME PAGE (/resume)
+   -------------------------------------------------------------------------- */
+.resume-shell {
+  padding-block: 5.5rem 4rem;
+}
+
+.resume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.resume-sheet {
+  background: #f8f7f3;
+  color: #111318;
+  border: 2px solid #111318;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.resume-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid #111318;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .resume-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+.resume-name {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  color: #111318;
+}
+
+.resume-role {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #047857;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.resume-contact {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #374151;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .resume-contact {
+    text-align: left;
+  }
+}
+
+.resume-section {
+  margin-top: 1.65rem;
+}
+
+.resume-section h2 {
+  font-family: var(--font-pixel-cap);
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #047857;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid #d1d5db;
+  margin-bottom: 0.95rem;
+}
+
+.resume-exp-item {
+  margin-bottom: 1.25rem;
+}
+
+.resume-exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.resume-exp-head h3 {
+  font-size: 1.05rem;
+  color: #111318;
+}
+
+.resume-exp-dates {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.resume-list {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  color: #1f2937;
+}
+
+.resume-skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.resume-skills-table th,
+.resume-skills-table td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid #d1d5db;
+  vertical-align: top;
+}
+
+.resume-skills-table th {
+  width: 30%;
+  font-weight: 700;
+  color: #111318;
+}
+
+@media print {
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body::before,
+  .crt-overlay,
+  .top-nav,
+  .neko-dock,
+  .resume-toolbar,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-shell {
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+  }
+}
