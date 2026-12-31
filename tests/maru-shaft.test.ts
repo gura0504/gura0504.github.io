@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { buildPosterFilename } from '../src/components/interactive/life/exportPosterImage.ts';
 import { computeLiveMetrics, type LiveYearArchive } from '../src/components/interactive/life/liveArchiveUtils.ts';
 import {
   MARU_CLEAR_FISH_TARGET,
@@ -246,4 +247,8 @@ test('2026 Live Archive separates fest vs joint and promotes harha, ロクデナ
   assert.equal(tier3Names.has('harha'), false);
   assert.equal(tier3Names.has('ロクデナシ'), false);
   assert.equal(tier3Names.has('CLAN QUEEN'), false);
+
+  assert.equal(buildPosterFilename(2026, 'neon', null), 'kelvin-2026-live-neon.png');
+  assert.equal(buildPosterFilename(2026, 'acid', 'tuki.'), 'kelvin-2026-live-acid-tuki.png');
+  assert.equal(buildPosterFilename(2026, 'neon', '『ユイカ』'), 'kelvin-2026-live-neon-ユイカ.png');
 });

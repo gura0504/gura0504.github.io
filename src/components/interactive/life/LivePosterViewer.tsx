@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { exportPosterAsPng } from './exportPosterImage';
 import {
   MONTH_META,
   computeLiveMetrics,
@@ -58,6 +59,8 @@ export const LivePosterViewer: React.FC<LivePosterViewerProps> = ({ archives }) 
   const [wideLayout, setWideLayout] = useState(false);
   const [compact, setCompact] = useState(false);
   const [activeArtist, setActiveArtist] = useState<string | null>(null);
+  const [exportStatus, setExportStatus] = useState<'idle' | 'exporting' | 'saved' | 'error'>('idle');
+  const posterRef = useRef<HTMLElement | null>(null);
 
   const archive = useMemo(
     () => sortedArchives.find((a) => a.year === selectedYear) ?? sortedArchives[0],
@@ -73,6 +76,23 @@ export const LivePosterViewer: React.FC<LivePosterViewerProps> = ({ archives }) 
   const handleCardClick = (ev: LiveEventItem) => {
     if (ev.keys.length === 0) return;
     toggleArtist(ev.keys[0]);
+  };
+
+  const handleExportPng = async () => {
+    if (!posterRef.current || exportStatus === 'exporting') return;
+    setExportStatus('exporting');
+    try {
+      await exportPosterAsPng(posterRef.current, {
+        year: archive.year,
+        skin,
+        activeArtist,
+      });
+      setExportStatus('saved');
+      window.setTimeout(() => setExportStatus('idle'), 2000);
+    } catch {
+      setExportStatus('error');
+      window.setTimeout(() => setExportStatus('idle'), 2800);
+    }
   };
 
   const activeCount = useMemo(() => {
@@ -164,6 +184,21 @@ export const LivePosterViewer: React.FC<LivePosterViewerProps> = ({ archives }) 
           </button>
           <button
             type="button"
+            id="poster-export-png"
+            className={`live-ctrl-btn live-ctrl-btn--export ${exportStatus === 'saved' ? 'live-ctrl-btn--saved' : ''}`}
+            onClick={handleExportPng}
+            disabled={exportStatus === 'exporting'}
+          >
+            {exportStatus === 'exporting'
+              ? 'EXPORTING...'
+              : exportStatus === 'saved'
+                ? 'SAVED PNG ✓'
+                : exportStatus === 'error'
+                  ? 'EXPORT FAILED'
+                  : 'SAVE PNG'}
+          </button>
+          <button
+            type="button"
             className="live-ctrl-btn live-ctrl-btn--print"
             onClick={() => window.print()}
           >
@@ -197,7 +232,11 @@ export const LivePosterViewer: React.FC<LivePosterViewerProps> = ({ archives }) 
           SKIN 1: NEON ODYSSEY (Faithful to 2026-live-poster-neon & ref img)
           ================================================================= */}
       {skin === 'neon' ? (
-        <article className={`live-poster poster-neon ${posterModifiers}`} aria-label={archive.neonTitle}>
+        <article
+          ref={posterRef}
+          className={`live-poster poster-neon ${posterModifiers}`}
+          aria-label={archive.neonTitle}
+        >
           <div className="neon-inner">
             <div className="neon-kicker">
               <span>OFFICIAL PERSONAL LIVE ARCHIVE</span>
@@ -340,7 +379,11 @@ export const LivePosterViewer: React.FC<LivePosterViewerProps> = ({ archives }) 
         /* =================================================================
            SKIN 2: ACID FLYER (Faithful to 2026-live-poster-acid)
            ================================================================= */
-        <article className={`live-poster poster-acid ${posterModifiers}`} aria-label={archive.acidTitle}>
+        <article
+          ref={posterRef}
+          className={`live-poster poster-acid ${posterModifiers}`}
+          aria-label={archive.acidTitle}
+        >
           <div className="acid-top-bar">
             <span>SYS.LOG // LIVE_ARCHIVE_{archive.year}</span>
             <span>STATUS: {metrics.completedMonths}/12 MONTHS COMPLETE</span>

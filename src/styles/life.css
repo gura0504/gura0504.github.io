@@ -327,6 +327,27 @@
   border-color: var(--ink-black);
 }
 
+.live-ctrl-btn--export {
+  background: var(--accent);
+  color: var(--accent-contrast-text);
+  border-color: var(--ink-black);
+}
+
+.live-ctrl-btn--export:hover:not(:disabled) {
+  background: #0a0c10;
+  color: #34d399;
+}
+
+.live-ctrl-btn--export:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.live-ctrl-btn--saved {
+  background: #047857;
+  color: #ffffff;
+}
+
 .live-ctrl-btn--print {
   background: #0a0c10;
   color: #b8ff00;
