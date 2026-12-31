@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { LifeHub } from '../components/interactive/life/LifeHub';
+import '../styles/life.css';
+
+const rawLive = await getCollection('live');
+const liveArchives = rawLive
+  .map((entry) => entry.data)
+  .sort((a, b) => b.year - a.year);
+---
+
+<Layout
+  title="Side B // After Hours — Kelvin Wong (gura0504)"
+  description="Off the clock hobbies & personal logs of Kelvin Wong (gura0504): 2026 Live Music Archive (46 shows across JP, HK, TW, KR) and upcoming Maru, photography, travel, and arcade logs."
+>
+  <LifeHub client:load liveArchives={liveArchives} />
+</Layout>

@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import { sideBMeta } from '../data/life';
 ---
 
 <section class="section section-alt" id="about" aria-labelledby="about-heading">
@@ -44,6 +45,23 @@ import { profile } from '../data/profile';
             </div>
           ))}
         </div>
+
+        <aside class="about-ticket-stub" aria-label="Personal hobbies archive on Side B">
+          <div class="about-ticket-main">
+            <div class="about-ticket-kicker">
+              <span class="about-ticket-badge">{sideBMeta.aboutTeaser.badge}</span>
+              <span class="about-ticket-label">{sideBMeta.aboutTeaser.label}</span>
+            </div>
+            <div class="about-ticket-title">{sideBMeta.aboutTeaser.title}</div>
+            <div class="about-ticket-meta">{sideBMeta.aboutTeaser.meta}</div>
+          </div>
+          <div class="about-ticket-cta-col">
+            <a href={sideBMeta.aboutTeaser.href} class="ink-btn ink-btn-dark about-ticket-btn" id="about-sideb-link">
+              {sideBMeta.aboutTeaser.cta}
+            </a>
+            <span class="about-ticket-url">/life</span>
+          </div>
+        </aside>
       </div>
     </div>
   </div>

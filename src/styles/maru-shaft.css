@@ -731,6 +731,172 @@
   opacity: 0.72;
 }
 
+/* --------------------------------------------------------------------------
+   6. SIDE A <-> SIDE B CASSETTE SWITCH & ABOUT TICKET STUB TEASER
+   -------------------------------------------------------------------------- */
+.cassette-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  background: #0d1119;
+  border: 2px solid #2b364d;
+  margin-top: 0.35rem;
+}
+
+.cassette-side-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.35rem;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: #9ba5b8;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cassette-side-link:hover {
+  color: #ffffff;
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.cassette-side-link--active-a {
+  background: var(--emerald-400);
+  color: #06120d;
+  font-weight: 700;
+}
+
+.cassette-side-link--active-b {
+  background: var(--cyan-400);
+  color: #06120d;
+  font-weight: 700;
+}
+
+.hero-rail-divider--dashed {
+  background: transparent;
+  border-top: 1px dashed #2b364d;
+  margin-block: 0.7rem;
+}
+
+.rail-sideb-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.65rem;
+  background: #121722;
+  color: var(--cyan-400);
+  border: 1.5px solid #2b364d;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  transition: all 140ms ease;
+}
+
+.rail-sideb-link:hover {
+  background: var(--cyan-400);
+  color: #06120d;
+  border-color: var(--cyan-400);
+}
+
+.nav-sideb-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.drawer-sideb-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.8rem;
+  background: #0a0c10;
+  color: #2dd4bf;
+  border: 1.5px solid #2dd4bf;
+  font-family: var(--font-pixel);
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+  transition: all 140ms ease;
+}
+
+.drawer-sideb-link:hover {
+  background: #2dd4bf;
+  color: #06120d;
+}
+
+.about-ticket-stub {
+  margin-top: 1.35rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.42);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.about-ticket-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.about-ticket-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-pixel-cap);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+}
+
+.about-ticket-badge {
+  background: #0a0c10;
+  color: #b8ff00;
+  padding: 0.16rem 0.45rem;
+}
+
+.about-ticket-label {
+  color: var(--emerald-700);
+  font-weight: 700;
+}
+
+.about-ticket-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--surface-paper-ink);
+  line-height: 1.25;
+}
+
+.about-ticket-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--surface-paper-muted);
+}
+
+.about-ticket-cta-col {
+  padding-left: 1rem;
+  border-left: 2px dashed rgba(10, 12, 16, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.about-ticket-btn {
+  font-size: 0.72rem;
+  padding: 0.55rem 0.9rem;
+}
+
+.about-ticket-url {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--surface-paper-muted);
+}
+
 @media (max-width: 680px) {
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -741,9 +907,25 @@
     min-width: 0;
     max-width: 100%;
   }
+
+  .about-ticket-stub {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .about-ticket-cta-col {
+    padding-left: 0;
+    padding-top: 0.8rem;
+    border-left: 0;
+    border-top: 2px dashed rgba(10, 12, 16, 0.32);
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 640px) {
+  .nav-sideb-btn {
+    display: none;
+  }
   .project-actions {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.5rem;

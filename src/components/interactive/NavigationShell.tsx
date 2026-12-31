@@ -128,6 +128,14 @@ export const NavigationShell: React.FC = () => {
           </div>
 
           <div className="top-nav-actions">
+            <a
+              href="/life"
+              id="nav-sideb-link"
+              className="nav-tool-btn nav-sideb-btn"
+              title="Flip to Side B // After Hours (Hobbies & Live Archive)"
+            >
+              ♪ SIDE B
+            </a>
             <button
               type="button"
               id="nav-theme-toggle"
@@ -203,6 +211,15 @@ export const NavigationShell: React.FC = () => {
               </li>
             ))}
           </ul>
+
+          <a
+            href="/life"
+            className="drawer-sideb-link"
+            onClick={() => setDrawerOpen(false)}
+          >
+            <span>♪ SIDE B // AFTER HOURS</span>
+            <span>→</span>
+          </a>
 
           <div className="drawer-tools">
             <button

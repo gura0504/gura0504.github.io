@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
+import { computeLiveMetrics, type LiveYearArchive } from '../src/components/interactive/life/liveArchiveUtils.ts';
 import {
   MARU_CLEAR_FISH_TARGET,
   MARU_PET_COMBO_TARGET,
@@ -208,4 +210,40 @@ test('Terminal ls -a & open maru enforce lock state before and after unlock', ()
     maruStats: { unlocked: true, bestFloor: 24, bestFish: 48, cleared: false },
   });
   assert.deepEqual(unlockedOpen.effects, [{ type: 'launchMaruShaft' }]);
+
+  const lifeNav = evaluateTerminalCommand('live', {
+    ...baseCtx,
+    maruStats: { unlocked: false, bestFloor: 0, bestFish: 0, cleared: false },
+  });
+  assert.deepEqual(lifeNav.effects, [{ type: 'navigate', url: '/life' }]);
+});
+
+test('2026 Live Archive separates fest vs joint and promotes harha, ロクデナシ, CLAN QUEEN before majiko', () => {
+  const archive = JSON.parse(
+    fs.readFileSync(new URL('../src/content/live/2026.json', import.meta.url), 'utf8')
+  ) as LiveYearArchive;
+
+  assert.equal(archive.events.length, 46);
+  const fests = archive.events.filter((e) => e.kind === 'fest').map((e) => e.date);
+  const joints = archive.events.filter((e) => e.kind === 'joint').map((e) => e.date);
+  assert.deepEqual(fests, ['2026/08/01', '2026/08/02', '2026/09/19', '2026/09/20']);
+  assert.deepEqual(joints, ['2026/03/19', '2026/03/29', '2026/12/20']);
+
+  const metrics = computeLiveMetrics(archive);
+  assert.deepEqual(
+    metrics.tier1.map((a) => `${a.name}:${a.count}`),
+    ['tuki.:10', 'ZUTOMAYO:7']
+  );
+
+  const tier2Names = metrics.tier2.map((a) => a.name);
+  const idxHarha = tier2Names.indexOf('harha');
+  const idxRokudenashi = tier2Names.indexOf('ロクデナシ');
+  const idxClanQueen = tier2Names.indexOf('CLAN QUEEN');
+  const idxMajiko = tier2Names.indexOf('majiko');
+  assert.ok(idxHarha >= 0 && idxRokudenashi > idxHarha && idxClanQueen > idxRokudenashi && idxMajiko > idxClanQueen);
+
+  const tier3Names = new Set(metrics.tier3.map((a) => a.name));
+  assert.equal(tier3Names.has('harha'), false);
+  assert.equal(tier3Names.has('ロクデナシ'), false);
+  assert.equal(tier3Names.has('CLAN QUEEN'), false);
 });

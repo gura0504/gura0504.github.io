@@ -66,6 +66,7 @@ export function evaluateTerminalCommand(raw: string, ctx: CommandContext): Comma
         { kind: 'normal', text: '  whoami             Short bio & contact details' },
         { kind: 'normal', text: '  exp / skills / edu Jump to career, stack, or education' },
         { kind: 'normal', text: '  resume             Open sanitized printable resume page' },
+        { kind: 'normal', text: '  life / live        Flip to Side B // After Hours & Live Archive' },
         { kind: 'normal', text: '  synth / play       Toggle KELVIN SOUNDS midnight lo-fi deck' },
         { kind: 'normal', text: '  theme              Switch between Midnight OS & Zine Paper' },
         { kind: 'normal', text: '  crt                Toggle retro CRT scanlines' },
@@ -261,6 +262,20 @@ export function evaluateTerminalCommand(raw: string, ctx: CommandContext): Comma
         },
       ],
       effects: [{ type: 'navigate', url: '/resume' }],
+    };
+  }
+
+  if (cmd === 'life' || cmd === 'live' || cmd === 'side-b' || cmd === 'sideb' || (cmd === 'cd' && arg === '/life')) {
+    return {
+      lines: [
+        {
+          kind: 'accent',
+          text: 'Flipping cassette to Side B // After Hours (/life)...',
+          href: '/life',
+          linkLabel: 'OPEN /LIFE',
+        },
+      ],
+      effects: [{ type: 'navigate', url: '/life' }],
     };
   }
 

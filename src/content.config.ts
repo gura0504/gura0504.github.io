@@ -26,4 +26,36 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const live = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/live' }),
+  schema: z.object({
+    year: z.number(),
+    statusLabel: z.string(),
+    dateRange: z.string(),
+    acidTitle: z.string(),
+    neonTitle: z.string(),
+    neonSubtitle: z.string(),
+    catalogCode: z.string(),
+    openingNote: z.string(),
+    finaleNote: z.string(),
+    acidFooter: z.string(),
+    tickerHighlights: z.array(z.string()),
+    tier2PrioritySingles: z.array(z.string()),
+    acidFeaturedSingles: z.array(z.string()),
+    events: z.array(
+      z.object({
+        id: z.number(),
+        date: z.string(),
+        m: z.number().min(1).max(12),
+        d: z.string(),
+        artist: z.string(),
+        event: z.string(),
+        venue: z.string(),
+        keys: z.array(z.string()),
+        kind: z.enum(['oneman', 'joint', 'fest']),
+      })
+    ),
+  }),
+});
+
+export const collections = { projects, live };

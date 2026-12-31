@@ -347,10 +347,18 @@ export const HeroDesktop: React.FC<Props> = ({ projects }) => {
       <aside className="hero-rail" aria-label="Desktop command rail">
         <div>
           <div className="hero-rail-brand">
-            <span className="hero-rail-badge">● KELVIN.OS // v2.7</span>
+            <span className="hero-rail-badge">● KELVIN.OS // v2.8</span>
             <div className="hero-rail-clock" aria-live="off">
               <span>{hktTime}</span>
               <span className="rail-accent-text">HK</span>
+            </div>
+            <div className="cassette-switch" role="navigation" aria-label="Switch between Side A Work and Side B Life">
+              <span className="cassette-side-link cassette-side-link--active-a" aria-current="page">
+                ● A: WORK
+              </span>
+              <a href="/life" className="cassette-side-link">
+                ♪ B: LIFE
+              </a>
             </div>
           </div>
 
@@ -396,6 +404,13 @@ export const HeroDesktop: React.FC<Props> = ({ projects }) => {
               </li>
             </ul>
           </nav>
+
+          <div className="hero-rail-divider hero-rail-divider--dashed" />
+
+          <a href="/life" className="rail-sideb-link" id="rail-sideb-link">
+            <span>♪ SIDE B // LIFE</span>
+            <span>→</span>
+          </a>
 
           <div className="hero-rail-divider hero-rail-divider--spacious" />
 
